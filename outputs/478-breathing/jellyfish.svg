@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" width="360" height="460" role="img" aria-label="478 呼吸法水母形象">
+  <defs>
+    <linearGradient id="bellLight" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity=".78" />
+      <stop offset="52%" stop-color="#ffffff" stop-opacity=".24" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity=".08" />
+    </linearGradient>
+    <radialGradient id="softBelly" cx="50%" cy="36%" r="62%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity=".62" />
+      <stop offset="58%" stop-color="#ffffff" stop-opacity=".18" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+    </radialGradient>
+    <filter id="softGlow" x="-18%" y="-18%" width="136%" height="140%">
+      <feDropShadow dx="0" dy="0" stdDeviation="8" flood-color="#d9c7ff" flood-opacity=".45" />
+      <feDropShadow dx="0" dy="18" stdDeviation="14" flood-color="#000000" flood-opacity=".16" />
+    </filter>
+  </defs>
+
+  <g filter="url(#softGlow)">
+    <path fill="#efe8ff" opacity=".28" d="M51 196C51 92 106 29 181 29c73 0 128 64 128 167 0 37-13 65-40 82-38 24-137 24-176 0-28-17-42-45-42-82Z" />
+    <path fill="#e9dfff" d="M58 192C58 92 109 36 181 36c70 0 121 57 121 156 0 33-11 58-34 73-36 24-139 24-175 0-24-15-35-40-35-73Z" />
+    <path fill="#c7afff" opacity=".42" d="M83 192c9-74 47-115 98-115 50 0 88 41 97 115-17 18-55 31-98 31-43 0-80-13-97-31Z" />
+    <path fill="url(#softBelly)" d="M77 174c7-76 45-122 104-122 58 0 97 47 103 122-18-25-55-41-103-41-48 0-86 16-104 41Z" />
+    <path fill="url(#bellLight)" opacity=".7" d="M104 112c19-38 47-57 84-56 23 1 45 10 64 29-62-9-112 2-148 27Z" />
+    <path fill="#ffffff" opacity=".34" d="M106 162c0-10 8-18 18-18s18 8 18 18-8 18-18 18-18-8-18-18Z" />
+    <path fill="#ffffff" opacity=".34" d="M231 134c0-7 6-13 13-13s13 6 13 13-6 13-13 13-13-6-13-13Z" />
+    <path fill="#ffffff" opacity=".34" d="M88 204c0-6 5-11 11-11s11 5 11 11-5 11-11 11-11-5-11-11Z" />
+    <path fill="none" stroke="#e6dbff" stroke-width="8" stroke-linecap="round" opacity=".72" d="M78 222c17 15 38 22 61 17 15-3 27-4 41 3 16 7 29 6 44-2 21-11 42-5 59-19" />
+    <path fill="#e4d7ff" opacity=".82" d="M82 229c14 20 36 29 58 20 15-6 27-5 41 4 14 9 28 9 43 0 22-13 42-7 56-25-8 27-23 44-47 53-30 12-75 12-105 0-24-9-39-26-46-52Z" />
+
+    <g>
+      <path fill="none" stroke="#362558" stroke-opacity=".72" stroke-width="7" stroke-linecap="round" d="M132 163c8 10 22 10 30 0" />
+      <path fill="none" stroke="#362558" stroke-opacity=".72" stroke-width="7" stroke-linecap="round" d="M202 163c8 10 22 10 30 0" />
+      <ellipse fill="#ff9fd6" opacity=".54" cx="117" cy="183" rx="16" ry="10" />
+      <ellipse fill="#ff9fd6" opacity=".54" cx="246" cy="183" rx="16" ry="10" />
+      <path fill="none" stroke="#362558" stroke-opacity=".72" stroke-width="4.5" stroke-linecap="round" d="M166 195c8 9 22 13 34 0" />
+    </g>
+
+    <path fill="#f6f2ff" opacity=".86" d="M69 116l7 12 13 4-13 5-7 12-6-12-13-5 13-4 6-12Z" />
+    <path fill="#f6f2ff" opacity=".86" d="M285 76l5 9 10 3-10 4-5 9-5-9-10-4 10-3 5-9Z" />
+
+    <path fill="none" stroke="#e1d0ff" stroke-width="17" stroke-linecap="round" opacity=".82" d="M97 250c-12 30 10 51-2 79-7 17-25 28-19 53" />
+    <path fill="none" stroke="#e1d0ff" stroke-width="17" stroke-linecap="round" opacity=".72" d="M129 257c-5 29 13 48 6 76-5 20-21 32-15 56" />
+    <path fill="none" stroke="#e1d0ff" stroke-width="17" stroke-linecap="round" opacity=".82" d="M160 260c9 28-8 49-1 77 5 22 22 33 14 57" />
+    <path fill="none" stroke="#e1d0ff" stroke-width="17" stroke-linecap="round" opacity=".72" d="M197 260c-9 31 9 50 4 78-4 22-21 34-12 56" />
+    <path fill="none" stroke="#e1d0ff" stroke-width="17" stroke-linecap="round" opacity=".82" d="M230 257c10 28-11 50-2 77 6 20 24 32 17 55" />
+    <path fill="none" stroke="#e1d0ff" stroke-width="17" stroke-linecap="round" opacity=".82" d="M263 250c7 31-16 51-6 79 7 18 25 29 18 53" />
+
+    <ellipse fill="#e6dbff" opacity=".82" cx="76" cy="382" rx="10" ry="8" />
+    <ellipse fill="#e6dbff" opacity=".82" cx="120" cy="389" rx="10" ry="8" />
+    <ellipse fill="#e6dbff" opacity=".82" cx="173" cy="394" rx="10" ry="8" />
+    <ellipse fill="#e6dbff" opacity=".82" cx="189" cy="394" rx="10" ry="8" />
+    <ellipse fill="#e6dbff" opacity=".82" cx="245" cy="389" rx="10" ry="8" />
+    <ellipse fill="#e6dbff" opacity=".82" cx="275" cy="382" rx="10" ry="8" />
+  </g>
+</svg>

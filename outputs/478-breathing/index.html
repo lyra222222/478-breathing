@@ -1,0 +1,2962 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>478 呼吸法</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --water-0: #F7FCFF;
+      --water-1: #EAF8FF;
+      --water-2: #D8F4FF;
+      --water-3: #BFE9FF;
+      --ink: #20126B;
+      --body: #20202A;
+      --muted: #6F7F94;
+      --subtle: #9EA8BA;
+      --line: #E8EDF3;
+      --surface: #FFFFFF;
+      --surface-soft: #F4F9FF;
+      --primary: #2F9BFF;
+      --aqua: #AEE3FF;
+      --lavender: #B9A6F5;
+      --yellow: #FFD873;
+      --pink: #F6A8D9;
+      --phase: #2F9BFF;
+      --jelly-scale: 1;
+      --jelly-glow: 0.44;
+      --tentacle-sway: 0deg;
+      --radius-shell: 36px;
+      --radius-panel: 32px;
+      --radius-card: 26px;
+      --radius-control: 18px;
+      --shadow-panel: 0 18px 44px rgba(57, 116, 150, 0.18);
+      --shadow-card: 0 9px 24px rgba(57, 116, 150, 0.13);
+      --shadow-button: 0 7px 16px rgba(47, 155, 255, 0.24);
+      font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    html,
+    body {
+      min-height: 100%;
+      margin: 0;
+    }
+
+    html { background: var(--water-1); }
+
+    body {
+      overflow-x: hidden;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 18% 8%, rgba(255, 255, 255, 0.85), transparent 24%),
+        radial-gradient(circle at 82% 18%, rgba(174, 227, 255, 0.62), transparent 30%),
+        radial-gradient(circle at 18% 78%, rgba(246, 168, 217, 0.16), transparent 28%),
+        linear-gradient(180deg, var(--water-3) 0%, var(--water-2) 43%, var(--water-1) 100%);
+    }
+
+    button,
+    input { font: inherit; }
+
+    button {
+      border: 0;
+      cursor: pointer;
+      color: inherit;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button:focus-visible,
+    .jelly-wrap:focus-visible {
+      outline: 3px solid rgba(47, 155, 255, 0.42);
+      outline-offset: 3px;
+    }
+
+    .app {
+      position: relative;
+      min-height: 100svh;
+      display: grid;
+      grid-template-rows: 1fr;
+      isolation: isolate;
+      overflow: hidden;
+    }
+
+    .app::before,
+    .app::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+    }
+
+    .app::before {
+      opacity: 0.48;
+      background-image:
+        radial-gradient(circle, rgba(255, 255, 255, 0.78) 0 1.4px, transparent 2.5px),
+        radial-gradient(circle, rgba(47, 155, 255, 0.14) 0 1.3px, transparent 2.4px);
+      background-size: 118px 150px, 174px 218px;
+      background-position: 16px 20px, 68px 88px;
+      animation: particles 44s linear infinite;
+    }
+
+    .app::after {
+      opacity: 0.84;
+      background:
+        linear-gradient(150deg, transparent 0 24%, rgba(255, 255, 255, 0.34) 34%, transparent 48% 100%),
+        linear-gradient(24deg, transparent 0 66%, rgba(174, 227, 255, 0.28) 76%, transparent 90% 100%);
+    }
+
+    @keyframes particles {
+      from { transform: translateY(0); }
+      to { transform: translateY(-160px); }
+    }
+
+    .topbar { display: none; }
+
+    .screen,
+    .home-screen,
+    .stage {
+      width: min(430px, 100%);
+      margin: 0 auto;
+    }
+
+    body[data-screen="practice"] .home-screen,
+    body[data-screen="home"] .stage,
+    body[data-screen="home"] .sea-floor,
+    body[data-screen="practice"] .sea-floor {
+      display: none;
+    }
+
+    .home-art { display: none; }
+
+    .home-screen {
+      position: relative;
+      min-height: 100svh;
+      height: 100svh;
+      display: grid;
+      grid-template-columns: 1fr;
+      grid-template-rows: auto minmax(96px, clamp(112px, 18svh, 160px)) minmax(0, 1fr);
+      gap: clamp(10px, 1.9svh, 16px);
+      justify-items: stretch;
+      padding: clamp(22px, 4.5svh, 38px) clamp(14px, 4vw, 20px) clamp(12px, 2.6svh, 22px);
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    .home-screen::before,
+    .home-screen::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      border-radius: 999px;
+      pointer-events: none;
+      filter: blur(2px);
+    }
+
+    .home-screen::before {
+      width: 108px;
+      height: 108px;
+      right: -30px;
+      top: 15%;
+      background: rgba(255, 216, 115, 0.22);
+    }
+
+    .home-screen::after {
+      width: 88px;
+      height: 88px;
+      left: -24px;
+      bottom: 20%;
+      background: rgba(246, 168, 217, 0.16);
+    }
+
+    .home-intro {
+      width: 100%;
+      text-align: left;
+    }
+
+    .home-intro h2 {
+      margin: 0;
+      color: var(--ink);
+      font-size: clamp(32px, 9vw, 42px);
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: 0;
+      text-shadow: 0 12px 24px rgba(57, 116, 150, 0.12);
+    }
+
+    .home-intro::after {
+      content: "选择一种呼吸节奏";
+      display: inline-flex;
+      align-items: center;
+      min-height: 30px;
+      margin-top: 10px;
+      padding: 0 14px;
+      border-radius: 999px;
+      color: var(--primary);
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.86);
+      box-shadow: 0 8px 22px rgba(57, 116, 150, 0.1);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .home-jelly {
+      justify-self: center;
+      align-self: center;
+      width: clamp(106px, 19svh, 158px);
+      max-height: clamp(106px, 19svh, 158px);
+      opacity: 0.98;
+      filter:
+        drop-shadow(0 0 24px rgba(174, 227, 255, 0.72))
+        drop-shadow(0 20px 34px rgba(57, 116, 150, 0.16));
+      animation: homeFloat 6.8s ease-in-out infinite alternate;
+    }
+
+    @keyframes homeFloat {
+      from { transform: translateY(0) scale(0.98); }
+      to { transform: translateY(-8px) scale(1.02); }
+    }
+
+    .home-panel {
+      position: relative;
+      align-self: stretch;
+      min-height: 0;
+      width: 100%;
+      max-width: 372px;
+      justify-self: center;
+      display: grid;
+      grid-template-rows: minmax(0, 1fr) auto;
+      gap: clamp(10px, 1.8svh, 16px);
+      padding: clamp(14px, 2.2svh, 20px) clamp(12px, 3.5vw, 18px) clamp(10px, 1.8svh, 16px);
+      border-radius: var(--radius-shell);
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      box-shadow: var(--shadow-panel);
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    .home-panel::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background:
+        linear-gradient(140deg, rgba(255, 255, 255, 0.86), transparent 34%),
+        radial-gradient(circle at 96% 96%, rgba(174, 227, 255, 0.2), transparent 42%);
+      pointer-events: none;
+    }
+
+    .mode-grid {
+      position: relative;
+      z-index: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-rows: repeat(2, minmax(0, 1fr));
+      gap: clamp(9px, 2.8vw, 14px);
+      align-content: stretch;
+      width: 100%;
+    }
+
+    .mode {
+      width: 100%;
+      min-width: 0;
+      text-align: center;
+      transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+    }
+
+    .mode.mode-card,
+    .mode-card {
+      position: relative;
+      min-height: 0;
+      height: 100%;
+      max-height: clamp(128px, 22svh, 166px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(8px, 2.6vw, 12px);
+      border-radius: clamp(20px, 5vw, 26px);
+      color: var(--ink);
+      background: var(--card-bg, #FFFFFF);
+      border: 1px solid rgba(255, 255, 255, 0.72);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.78),
+        var(--shadow-card);
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    .mode-card:nth-child(1) {
+      --card-bg: linear-gradient(145deg, #FFFFFF, #DFF4FF);
+      --card-accent: #2F9BFF;
+      --card-soft: #DFF4FF;
+    }
+
+    .mode-card:nth-child(2) {
+      --card-bg: linear-gradient(145deg, #FFFFFF, #E8F8EF);
+      --card-accent: #42B775;
+      --card-soft: #E8F8EF;
+    }
+
+    .mode-card:nth-child(3) {
+      --card-bg: linear-gradient(145deg, #FFFFFF, #EFEAFF);
+      --card-accent: #7B69E8;
+      --card-soft: #EFEAFF;
+    }
+
+    .mode-card:nth-child(4) {
+      --card-bg: linear-gradient(145deg, #FFFFFF, #FFF3CB);
+      --card-accent: #D5961B;
+      --card-soft: #FFF3CB;
+    }
+
+    .mode-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background:
+        linear-gradient(130deg, rgba(255, 255, 255, 0.58), transparent 38%),
+        radial-gradient(circle at 80% 84%, rgba(47, 155, 255, 0.08), transparent 35%);
+      pointer-events: none;
+    }
+
+    .mode-card::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: clamp(6px, 1.2svh, 10px);
+      width: 38px;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(47, 155, 255, 0.16);
+      transform: translateX(-50%);
+      pointer-events: none;
+    }
+
+    .mode-card:hover { transform: none; }
+    .mode-card:active { transform: none; }
+
+    .mode-card-top {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .mode-icon {
+      order: -1;
+      width: clamp(38px, 7svh, 50px);
+      height: clamp(38px, 7svh, 50px);
+      margin: clamp(8px, 1.6svh, 14px) auto clamp(8px, 1.4svh, 12px);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      border-radius: 18px;
+      color: var(--card-accent);
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.84);
+      box-shadow:
+        inset 0 0 14px rgba(255, 255, 255, 0.72),
+        0 8px 18px rgba(57, 116, 150, 0.1);
+      font-size: clamp(12px, 2.8vw, 14px);
+      font-weight: 800;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .mode-icon i {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 4px;
+      height: 4px;
+      border-radius: 999px;
+      background: currentColor;
+      opacity: 0.44;
+      font-size: 0;
+    }
+
+    .mode-card strong,
+    .mode.mode-card strong {
+      display: block;
+      color: var(--ink);
+      font-size: clamp(13px, 3.6vw, 16px);
+      font-weight: 800;
+      line-height: 1.16;
+    }
+
+    .mode-card small,
+    .mode.mode-card small {
+      display: block;
+      margin-top: 5px;
+      color: var(--muted);
+      font-size: clamp(10px, 2.9vw, 12px);
+      font-weight: 600;
+      line-height: 1.25;
+    }
+
+    .mode-card span,
+    .mode.mode-card span {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: clamp(21px, 3.4svh, 26px);
+      margin-top: clamp(7px, 1.3svh, 10px);
+      padding: 0 10px;
+      border-radius: 999px;
+      color: var(--ink);
+      background: rgba(255, 255, 255, 0.62);
+      border: 1px solid rgba(255, 255, 255, 0.72);
+      font-size: clamp(10px, 2.8vw, 11px);
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    body[data-screen="home"] .mode[aria-pressed="true"] {
+      border-color: rgba(47, 155, 255, 0.62);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.86),
+        0 0 0 3px rgba(47, 155, 255, 0.12),
+        0 12px 28px rgba(47, 155, 255, 0.18);
+    }
+
+    body[data-screen="home"] .mode[aria-pressed="true"] .mode-icon,
+    body[data-screen="home"] .mode[aria-pressed="true"] span {
+      color: #FFFFFF;
+      background: var(--primary);
+      border-color: transparent;
+    }
+
+    .note,
+    .home-note {
+      margin: 0;
+      color: var(--muted);
+      font-size: clamp(10px, 2.8vw, 12px);
+      line-height: 1.42;
+    }
+
+    .home-note {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 0 4px;
+    }
+
+    .stage {
+      position: relative;
+      min-height: 100svh;
+      height: 100svh;
+      display: grid;
+      grid-template-columns: 1fr;
+      grid-template-rows: minmax(0, clamp(286px, 49svh, 438px)) auto;
+      gap: clamp(6px, 1.2svh, 10px);
+      padding: clamp(12px, 2.6svh, 18px) clamp(12px, 4vw, 20px) clamp(12px, 2.8svh, 22px);
+      overflow: hidden;
+    }
+
+    .practice-back,
+    .practice-sound {
+      position: absolute;
+      top: clamp(12px, 2.6svh, 18px);
+      z-index: 3;
+    }
+
+    .practice-back { left: clamp(12px, 4vw, 20px); }
+    .practice-sound { right: clamp(12px, 4vw, 20px); }
+
+    .back-button,
+    .sound-toggle {
+      min-width: clamp(44px, 10vw, 46px);
+      height: clamp(44px, 10vw, 46px);
+      border-radius: 999px;
+      color: var(--ink);
+      background: rgba(255, 255, 255, 0.86);
+      border: 1px solid rgba(255, 255, 255, 0.94);
+      box-shadow: var(--shadow-card);
+      transition: transform 180ms ease, background 180ms ease;
+    }
+
+    .back-button {
+      padding: 0 14px;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .sound-toggle {
+      display: grid;
+      place-items: center;
+    }
+
+    .sound-toggle svg {
+      width: 20px;
+      height: 20px;
+      stroke-width: 2.2;
+    }
+
+    .back-button:hover,
+    .sound-toggle:hover {
+      background: #FFFFFF;
+      transform: translateY(-1px);
+    }
+
+    .practice-hero {
+      min-height: 0;
+      height: clamp(286px, 49svh, 438px);
+      display: grid;
+      grid-template-rows: auto auto minmax(0, 1fr);
+      align-content: start;
+      justify-items: center;
+      gap: clamp(6px, 1.4svh, 10px);
+      padding-top: clamp(48px, 7svh, 56px);
+      overflow: hidden;
+    }
+
+    .mode-title {
+      margin: 0;
+      color: var(--ink);
+      font-size: clamp(19px, 5.4vw, 26px);
+      font-weight: 800;
+      line-height: 1.1;
+      text-align: center;
+    }
+
+    .phase-label,
+    .status-dot { display: none; }
+
+    .status {
+      width: min(100%, 338px);
+      margin: 0 auto;
+      padding: clamp(7px, 1.1svh, 10px) 16px;
+      border-radius: 999px;
+      color: #48627F;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.88);
+      box-shadow: 0 8px 20px rgba(57, 116, 150, 0.1);
+      font-size: clamp(12px, 3.5vw, 14px);
+      font-weight: 700;
+      line-height: 1.32;
+      text-align: center;
+    }
+
+    .ocean {
+      position: relative;
+      width: 100%;
+      min-height: 0;
+      height: 100%;
+      display: grid;
+      place-items: center;
+    }
+
+    .orbital { display: none; }
+
+    .jelly-wrap {
+      position: relative;
+      width: clamp(178px, 32svh, 250px);
+      min-width: min(178px, clamp(178px, 32svh, 250px));
+      max-height: calc(clamp(286px, 49svh, 438px) * 0.68);
+      aspect-ratio: 0.78;
+      display: grid;
+      place-items: start center;
+      transform: scale(var(--jelly-scale));
+      transform-origin: 50% 50%;
+      transition: filter 900ms ease;
+      filter:
+        drop-shadow(0 0 calc(28px * var(--jelly-glow)) color-mix(in srgb, var(--phase), transparent 18%))
+        drop-shadow(0 18px 34px rgba(57, 116, 150, 0.18));
+    }
+
+    .jelly {
+      width: 100%;
+      height: auto;
+      overflow: visible;
+      transform-origin: center center;
+    }
+
+    body[data-running="false"] .jelly {
+      animation: jellyIdle 4s ease-in-out infinite;
+    }
+
+    body[data-screen="practice"][data-running="false"] .jelly-wrap.is-paused .jelly,
+    body[data-screen="practice"][data-running="true"] .jelly {
+      animation: none;
+    }
+
+    body[data-screen="practice"][data-running="true"][data-state="hold"] .jelly {
+      animation: jellyHoldDrift 1.6s ease-in-out infinite;
+    }
+
+    .bell {
+      transform-origin: 50% 34%;
+      transition: transform 900ms ease-in-out, fill 900ms ease;
+      fill: color-mix(in srgb, var(--phase), white 48%);
+    }
+
+    .bell-shade {
+      fill: color-mix(in srgb, var(--phase), #AEE3FF 28%);
+      opacity: 0.38;
+    }
+
+    .bell-glow {
+      fill: color-mix(in srgb, var(--phase), white 62%);
+      opacity: 0.26;
+    }
+
+    .frill {
+      fill: color-mix(in srgb, var(--phase), white 36%);
+      opacity: 0.82;
+    }
+
+    .rim {
+      stroke: color-mix(in srgb, var(--phase), white 38%);
+      stroke-width: 8;
+      stroke-linecap: round;
+      fill: none;
+      opacity: 0.72;
+    }
+
+    .face { transform-origin: 50% 35%; }
+
+    .eye,
+    .mouth {
+      stroke: rgba(54, 37, 88, 0.72);
+      stroke-linecap: round;
+      fill: none;
+    }
+
+    .eye { stroke-width: 7; }
+
+    .mouth {
+      stroke-width: 4.5;
+      transform-origin: 50% 50%;
+      transition: opacity 320ms ease, transform 320ms ease;
+    }
+
+    .mouth-open {
+      opacity: 0;
+      transform: scaleY(0.7);
+      fill: #2a1a55;
+      fill-opacity: 0.55;
+      stroke: none;
+    }
+
+    .mouth-closed { opacity: 1; }
+
+    body[data-state="inhale"] .mouth-open,
+    body[data-state="exhale"] .mouth-open {
+      opacity: 1;
+      transform: scaleY(1);
+    }
+
+    body[data-state="inhale"] .mouth-closed,
+    body[data-state="exhale"] .mouth-closed {
+      opacity: 0;
+      transform: scaleY(0.7);
+    }
+
+    .cheek { fill: #ff9fd6; opacity: 0.54; }
+    .spot { fill: white; opacity: 0.34; }
+    .star { fill: color-mix(in srgb, var(--phase), white 70%); opacity: 0.86; }
+
+    .tentacle {
+      stroke: color-mix(in srgb, var(--phase), white 26%);
+      stroke-width: 17;
+      stroke-linecap: round;
+      fill: none;
+      opacity: 0.82;
+      animation: none;
+    }
+
+    .tentacle:nth-of-type(2n) {
+      opacity: 0.72;
+    }
+
+    .tentacle[data-tentacle-index="1"],
+    .tentacle[data-tentacle-index="3"] {
+      opacity: 0.72;
+    }
+
+    .tentacle-set {
+      transform: scaleX(0.8) scaleY(0.8);
+      transform-origin: 180px 252px;
+      transform-box: view-box;
+    }
+
+    .foot-dot { fill: color-mix(in srgb, var(--phase), white 36%); opacity: 0.82; }
+
+    @keyframes sway {
+      from { transform: rotate(calc(var(--tentacle-sway) - 1.8deg)); }
+      to { transform: rotate(calc(var(--tentacle-sway) + 2.2deg)); }
+    }
+
+    .panel {
+      align-self: end;
+      width: 100%;
+      max-width: 374px;
+      min-height: 0;
+      margin: 0 auto;
+      display: grid;
+      justify-items: center;
+      padding: clamp(12px, 2.1svh, 18px);
+      border-radius: clamp(24px, 7vw, 32px);
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      box-shadow: var(--shadow-panel);
+      color: var(--ink);
+    }
+
+    .count {
+      --ring-size: clamp(96px, 18svh, 138px);
+      position: relative;
+      width: var(--ring-size);
+      height: var(--ring-size);
+      margin: clamp(-8px, -1svh, -4px) 0 clamp(7px, 1.2svh, 12px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      color: var(--ink);
+      background:
+        radial-gradient(circle, #FFFFFF 0 57%, transparent 58%),
+        conic-gradient(var(--phase) calc(var(--progress, 0) * 1turn), #E8EDF3 0);
+      box-shadow:
+        inset 0 0 0 10px rgba(174, 227, 255, 0.44),
+        0 12px 26px rgba(57, 116, 150, 0.16);
+      font-size: clamp(42px, 11vw, 64px);
+      font-weight: 800;
+      line-height: 0.86;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .count::after {
+      content: "";
+      position: absolute;
+      inset: 12px;
+      border-radius: inherit;
+      border: 1px solid rgba(47, 155, 255, 0.12);
+      pointer-events: none;
+    }
+
+    .count span {
+      color: var(--muted);
+      font-size: clamp(11px, 3vw, 14px);
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .cycle {
+      width: 100%;
+      display: grid;
+      gap: clamp(8px, 1.2svh, 14px);
+      margin-bottom: clamp(10px, 1.6svh, 16px);
+      color: #66758A;
+      font-size: clamp(12px, 3.3vw, 13px);
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .progress {
+      width: 100%;
+      height: 9px;
+      border-radius: 999px;
+    }
+
+    .progress i {
+      display: flex;
+      width: 100%;
+      height: 100%;
+      gap: 4px;
+    }
+
+    .progress-segment {
+      position: relative;
+      flex: var(--segment-grow, 1) 1 0;
+      min-width: 0;
+      height: 100%;
+      overflow: hidden;
+      border-radius: 999px;
+      background: #E8EDF3;
+    }
+
+    .progress-segment::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      width: calc(var(--segment-fill, 0) * 100%);
+      border-radius: inherit;
+      background: var(--phase);
+      transition: width 180ms linear;
+    }
+
+    .controls {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(9px, 2.6vw, 12px);
+      margin-bottom: clamp(8px, 1.2svh, 12px);
+    }
+
+    .primary,
+    .icon-button,
+    .secondary {
+      min-height: clamp(46px, 7svh, 54px);
+      border-radius: var(--radius-control);
+      font-weight: 800;
+      transition: transform 180ms ease, filter 180ms ease, background 180ms ease;
+    }
+
+    .primary {
+      color: #FFFFFF;
+      background: linear-gradient(135deg, #2F9BFF 0%, #48B4FF 100%);
+      border: 1px solid rgba(255, 255, 255, 0.72);
+      box-shadow: var(--shadow-button);
+    }
+
+    .primary:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.03);
+    }
+
+    .primary:active,
+    .secondary:active,
+    .icon-button:active {
+      transform: scale(0.98);
+    }
+
+    .icon-button,
+    .secondary {
+      color: var(--ink);
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      box-shadow: none;
+    }
+
+    .icon-button span {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 0;
+      white-space: nowrap;
+      font-size: clamp(12px, 3.4vw, 14px);
+    }
+
+    .panel .note {
+      text-align: center;
+      line-height: 1.4;
+    }
+
+    .completion {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      display: none;
+      place-items: center;
+      padding: 18px;
+      background: rgba(191, 233, 255, 0.68);
+      backdrop-filter: blur(16px);
+    }
+
+    .completion.is-open { display: grid; }
+
+    .dialog {
+      width: min(352px, 100%);
+      border-radius: var(--radius-panel);
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      background: var(--surface);
+      padding: 24px;
+      box-shadow: var(--shadow-panel);
+      color: var(--ink);
+      text-align: center;
+    }
+
+    .dialog h2 {
+      margin: 0 0 12px;
+      color: var(--ink);
+      font-size: 24px;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+
+    .dialog p {
+      margin: 0 0 18px;
+      color: #66758A;
+      font-size: 14px;
+      line-height: 1.55;
+    }
+
+    .feelings {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .feelings button {
+      min-height: 46px;
+      border-radius: var(--radius-control);
+      color: var(--ink);
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .feelings button.is-selected {
+      color: #FFFFFF;
+      border-color: var(--primary);
+      background: var(--primary);
+      box-shadow: var(--shadow-button);
+    }
+
+    .dialog-actions {
+      display: none;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .dialog-actions.is-visible { display: grid; }
+
+    .sea-floor { display: none; }
+
+    body[data-state="inhale"] {
+      --phase: #2F9BFF;
+      --tentacle-sway: -2deg;
+    }
+
+    body[data-state="hold"] {
+      --phase: #AEE3FF;
+      --tentacle-sway: 0deg;
+    }
+
+    body[data-state="exhale"] {
+      --phase: #B9A6F5;
+      --tentacle-sway: 3deg;
+    }
+
+    @media (min-width: 700px) {
+      .app {
+        place-items: center;
+        padding: 28px;
+      }
+
+      .home-screen,
+      .stage {
+        min-height: min(800px, calc(100svh - 56px));
+        height: min(800px, calc(100svh - 56px));
+        border-radius: var(--radius-shell);
+        background: rgba(255, 255, 255, 0.34);
+        border: 1px solid rgba(255, 255, 255, 0.62);
+        box-shadow: 0 24px 60px rgba(57, 116, 150, 0.16);
+      }
+    }
+
+    @media (max-height: 740px) {
+      .home-screen {
+        grid-template-rows: auto minmax(78px, clamp(92px, 15svh, 118px)) minmax(0, 1fr);
+        gap: 8px;
+        padding-top: 16px;
+        padding-bottom: 10px;
+      }
+
+      .home-intro h2 { font-size: clamp(28px, 8vw, 34px); }
+      .home-intro::after { display: none; }
+      .home-jelly { width: clamp(92px, 15svh, 118px); }
+      .home-panel { padding: 12px; }
+      .mode-icon { width: 36px; height: 36px; margin-top: 9px; }
+      .mode-card::after { bottom: 6px; width: 34px; }
+      .note { line-height: 1.32; }
+
+      .stage {
+        grid-template-rows: minmax(0, clamp(248px, 43svh, 312px)) auto;
+        padding-top: 10px;
+        padding-bottom: 10px;
+      }
+
+      .practice-hero {
+        height: clamp(248px, 43svh, 312px);
+        padding-top: 48px;
+        gap: 5px;
+      }
+
+      .jelly-wrap { width: clamp(132px, 23svh, 150px); min-width: 132px; }
+      .count { --ring-size: clamp(82px, 15svh, 104px); }
+      .panel { padding: 10px; }
+      .primary, .icon-button, .secondary { min-height: 44px; }
+    }
+
+    @media (max-height: 690px) {
+      .home-screen {
+        grid-template-rows: auto minmax(66px, 78px) minmax(0, 1fr);
+        gap: 6px;
+        padding-top: 12px;
+        padding-bottom: 8px;
+      }
+
+      .home-intro h2 { font-size: 26px; }
+      .home-jelly { width: 78px; }
+      .home-panel { border-radius: 26px; padding: 10px 12px; }
+      .mode.mode-card, .mode-card { border-radius: 18px; }
+      .mode-card small, .mode.mode-card small { display: none; }
+      .mode-card span, .mode.mode-card span { min-height: 20px; margin-top: 6px; }
+
+      .stage { grid-template-rows: minmax(0, 226px) auto; padding-top: 8px; padding-bottom: 8px; }
+      .practice-hero { height: 226px; }
+      .jelly-wrap { width: 88px; min-width: 88px; }
+      .count { --ring-size: 78px; }
+      .progress { height: 7px; }
+    }
+
+    @media (max-width: 360px) {
+      .home-screen { padding-left: 10px; padding-right: 10px; }
+      .mode-grid { gap: 8px; }
+      .mode.mode-card, .mode-card { padding: 6px; }
+      .back-button { padding: 0 11px; }
+      .dialog-actions, .feelings { grid-template-columns: 1fr; }
+    }
+
+    /* Figma AI zip theme: deep ocean + lavender breathing companion */
+    :root {
+      --figma-bg-0: #060a1e;
+      --figma-bg-1: #090e28;
+      --figma-bg-2: #06111f;
+      --figma-card: rgba(255, 255, 255, 0.045);
+      --figma-card-selected: rgba(200, 176, 255, 0.12);
+      --figma-border: rgba(200, 176, 255, 0.12);
+      --figma-border-strong: rgba(200, 176, 255, 0.38);
+      --figma-text: #e8e3f5;
+      --figma-text-soft: rgba(232, 227, 245, 0.45);
+      --figma-text-faint: rgba(232, 227, 245, 0.2);
+      --figma-primary: #c8b0ff;
+      --figma-blue: #7ecef0;
+      --figma-green: #72ddb4;
+      --figma-panel: rgba(14, 17, 53, 0.88);
+      --figma-panel-solid: rgba(14, 17, 53, 0.97);
+      --figma-shadow: 0 28px 70px rgba(0, 0, 0, 0.26);
+      --text: var(--figma-text);
+      --muted: var(--figma-text-soft);
+      --line: var(--figma-border);
+      --primary: var(--figma-primary);
+      --phase: var(--figma-primary);
+      color-scheme: dark;
+      font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    html {
+      background: var(--figma-bg-2);
+    }
+
+    body,
+    body[data-screen="home"],
+    body[data-screen="practice"] {
+      color: var(--figma-text);
+      background: linear-gradient(185deg, var(--figma-bg-0) 0%, var(--figma-bg-1) 55%, var(--figma-bg-2) 100%);
+    }
+
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -3;
+    }
+
+    body::before {
+      background:
+        radial-gradient(ellipse at 50% 34%, rgba(70, 40, 160, 0.2) 0%, transparent 58%),
+        radial-gradient(circle at 18% 20%, rgba(126, 206, 240, 0.08), transparent 30%),
+        radial-gradient(circle at 78% 82%, rgba(200, 176, 255, 0.08), transparent 36%);
+      filter: blur(8px);
+    }
+
+    body::after {
+      background-image:
+        radial-gradient(circle, rgba(200, 180, 255, 0.44) 0 2px, transparent 2.8px),
+        radial-gradient(circle, rgba(126, 206, 240, 0.22) 0 1.4px, transparent 2.2px),
+        radial-gradient(circle, rgba(232, 227, 245, 0.15) 0 1px, transparent 1.8px);
+      background-size: 94px 180px, 138px 220px, 190px 260px;
+      background-position: 12px 100%, 60px 108%, 118px 114%;
+      animation: bubbleRise 18s linear infinite;
+      opacity: 0.72;
+    }
+
+    .app {
+      background: transparent;
+    }
+
+    .app::before,
+    .app::after {
+      display: none;
+    }
+
+    @keyframes bubbleRise {
+      0% {
+        transform: translateY(28px) scale(1);
+        opacity: 0;
+      }
+      8% {
+        opacity: 0.55;
+      }
+      90% {
+        opacity: 0.22;
+      }
+      100% {
+        transform: translateY(-120px) scale(0.72);
+        opacity: 0;
+      }
+    }
+
+    @keyframes jellyIdle {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.14); }
+    }
+
+    @keyframes jellyBreatheIn {
+      from { transform: scale(1); }
+      to { transform: scale(1.28); }
+    }
+
+    @keyframes jellyHold {
+      0% { transform: scale(1.28) translateY(0); }
+      25% { transform: scale(1.28) translateY(-0.8px); }
+      50% { transform: scale(1.28) translateY(0); }
+      75% { transform: scale(1.28) translateY(0.8px); }
+      100% { transform: scale(1.28) translateY(0); }
+    }
+
+    @keyframes jellyHoldDrift {
+      0%, 100% { transform: translateY(0); }
+      25% { transform: translateY(-0.8px); }
+      75% { transform: translateY(0.8px); }
+    }
+
+    @keyframes jellyBreatheOut {
+      from { transform: scale(1.28); }
+      to { transform: scale(1); }
+    }
+
+    @keyframes jellyFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .screen,
+    .home-screen,
+    .stage {
+      background: transparent;
+      box-shadow: none;
+      border: 0;
+    }
+
+    .home-screen {
+      justify-items: center;
+      align-content: center;
+      grid-template-rows: auto auto auto;
+      height: 100svh;
+      min-height: 100svh;
+      padding: clamp(28px, 5svh, 48px) 20px clamp(24px, 4svh, 36px);
+      gap: clamp(16px, 3svh, 28px);
+      overflow: hidden;
+    }
+
+    .home-intro {
+      display: grid;
+      justify-items: center;
+      text-align: center;
+      order: 2;
+    }
+
+    .home-intro h2 {
+      margin: 0;
+      color: var(--figma-text);
+      font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: clamp(34px, 9vw, 48px);
+      font-weight: 300;
+      line-height: 1.2;
+      letter-spacing: 0.12em;
+      text-shadow: 0 0 28px rgba(200, 176, 255, 0.22);
+    }
+
+    .home-intro::after {
+      content: "吸气 · 屏息 · 呼气";
+      display: block;
+      width: auto;
+      margin-top: 8px;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      color: rgba(200, 176, 255, 0.45);
+      background: transparent;
+      box-shadow: none;
+      font-family: "PingFang SC", ui-sans-serif, system-ui, sans-serif;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+    }
+
+    .home-jelly {
+      order: 1;
+      width: clamp(86px, 13svh, 112px);
+      max-height: none;
+      opacity: 0.82;
+      filter:
+        drop-shadow(0 0 22px rgba(200, 176, 255, 0.32))
+        drop-shadow(0 18px 28px rgba(0, 0, 0, 0.18));
+      animation: jellyFloat 4s ease-in-out infinite;
+    }
+
+    .jelly-shell {
+      display: grid;
+      place-items: center;
+    }
+
+    .home-panel {
+      order: 3;
+      width: 100%;
+      max-width: 390px;
+      align-self: auto;
+      display: grid;
+      grid-template-rows: auto auto;
+      gap: clamp(18px, 3svh, 28px);
+      min-height: auto;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      box-shadow: none;
+      backdrop-filter: none;
+    }
+
+    .home-panel::before {
+      display: none;
+    }
+
+    .mode-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-rows: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .mode.mode-card,
+    .mode-card {
+      position: relative;
+      min-height: clamp(116px, 18svh, 146px);
+      max-height: none;
+      height: auto;
+      display: flex;
+      justify-content: flex-start;
+      align-items: stretch;
+      gap: 10px;
+      padding: clamp(15px, 3.6vw, 20px);
+      border-radius: 22px;
+      color: var(--figma-text);
+      background: var(--figma-card);
+      border: 1px solid rgba(200, 176, 255, 0.22);
+      box-shadow: none;
+      text-align: left;
+      overflow: hidden;
+      backdrop-filter: blur(18px);
+      transition: border-color 220ms ease, background 220ms ease, opacity 220ms ease, box-shadow 220ms ease;
+    }
+
+    .mode-card::before,
+    .mode-card::after,
+    .mode-card-top::before,
+    .mode-card-top::after {
+      display: none;
+    }
+
+    .mode-card:hover {
+      transform: none;
+      box-shadow: none;
+    }
+
+    body[data-screen="home"] .mode[aria-pressed="true"] {
+      background: var(--figma-card-selected);
+      border-color: var(--figma-border-strong);
+      box-shadow: 0 0 34px rgba(200, 176, 255, 0.08);
+    }
+
+    .mode-card:active {
+      transform: none;
+      background: rgba(200, 176, 255, 0.1);
+      border-color: var(--figma-border-strong);
+    }
+
+    .mode-card-top {
+      width: 100%;
+      display: flex;
+      flex-direction: column-reverse;
+      align-items: flex-start;
+      justify-content: flex-end;
+      gap: 12px;
+    }
+
+    .mode-icon {
+      position: relative;
+      width: 40px;
+      height: 40px;
+      flex: 0 0 40px;
+      display: grid;
+      place-items: center;
+      margin: 0;
+      border-radius: 14px;
+      color: rgba(200, 176, 255, 0.55);
+      background: rgba(200, 176, 255, 0.08);
+      border: 0;
+      box-shadow: none;
+    }
+
+    body[data-screen="home"] .mode[aria-pressed="true"] .mode-icon {
+      color: var(--figma-primary);
+      background: rgba(200, 176, 255, 0.18);
+    }
+
+    .mode-icon b,
+    .mode-icon i {
+      display: none;
+    }
+
+    .mode-icon svg {
+      display: block;
+      width: 38px;
+      height: 38px;
+      color: currentColor;
+      filter: drop-shadow(0 0 10px rgba(200, 176, 255, 0.18));
+    }
+
+    .mode-card strong,
+    .mode.mode-card strong {
+      color: inherit;
+      font-family: "PingFang SC", ui-sans-serif, system-ui, sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 1.2;
+    }
+
+    .mode-card small,
+    .mode.mode-card small {
+      display: block;
+      margin-top: 4px;
+      color: rgba(200, 176, 255, 0.5);
+      font-family: "PingFang SC", ui-sans-serif, system-ui, sans-serif;
+      font-size: 12px;
+      font-weight: 400;
+      line-height: 1.35;
+    }
+
+    .mode-card span,
+    .mode.mode-card span {
+      display: none;
+    }
+
+    .home-note {
+      max-width: 330px;
+      justify-self: center;
+      color: rgba(232, 227, 245, 0.2);
+      font-family: "PingFang SC", ui-sans-serif, system-ui, sans-serif;
+      font-size: 12px;
+      line-height: 1.6;
+      letter-spacing: 0.02em;
+      text-align: center;
+    }
+
+    .stage {
+      max-width: 430px;
+      height: 100svh;
+      min-height: 100svh;
+      grid-template-rows: minmax(0, 1fr) auto;
+      gap: clamp(8px, 1.6svh, 14px);
+      padding: clamp(14px, 2.4svh, 20px) 20px clamp(24px, 3.6svh, 32px);
+      overflow: hidden;
+    }
+
+    .practice-back,
+    .practice-sound {
+      top: clamp(12px, 2.4svh, 18px);
+      z-index: 4;
+    }
+
+    .practice-back {
+      left: 20px;
+    }
+
+    .practice-sound {
+      right: 20px;
+    }
+
+    .back-button,
+    .sound-toggle {
+      min-width: 44px;
+      height: 44px;
+      border: 0;
+      border-radius: 14px;
+      color: rgba(232, 227, 245, 0.45);
+      background: transparent;
+      box-shadow: none;
+      font-family: "PingFang SC", ui-sans-serif, system-ui, sans-serif;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+    }
+
+    .back-button {
+      padding: 0 12px 0 0;
+    }
+
+    .back-button:hover,
+    .sound-toggle:hover {
+      color: var(--figma-primary);
+      background: transparent;
+      transform: none;
+      opacity: 0.78;
+    }
+
+    .sound-toggle svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .practice-hero {
+      min-height: 0;
+      height: auto;
+      display: grid;
+      grid-template-rows: auto auto auto minmax(0, 1fr);
+      align-content: stretch;
+      gap: 0;
+      padding-top: clamp(50px, 8svh, 62px);
+      overflow: hidden;
+    }
+
+    .mode-title {
+      margin: 0 0 7px;
+      color: var(--figma-text);
+      font-family: "PingFang SC", ui-sans-serif, system-ui, sans-serif;
+      font-size: clamp(18px, 4.8vw, 22px);
+      font-weight: 500;
+      line-height: 1.18;
+      letter-spacing: 0.04em;
+      text-shadow: 0 0 24px rgba(200, 176, 255, 0.18);
+    }
+
+    .phase-label {
+      display: block;
+      margin: 0 0 4px;
+      color: rgba(200, 176, 255, 0.45);
+      font-family: "PingFang SC", ui-sans-serif, system-ui, sans-serif;
+      font-size: clamp(18px, 4.8vw, 22px);
+      font-weight: 300;
+      line-height: 1.2;
+      letter-spacing: 0.04em;
+      text-align: center;
+      min-height: 1.2em;
+    }
+
+    .phase-label::before {
+      content: "准备开始";
+    }
+
+    body[data-state="inhale"] .phase-label::before {
+      content: "吸气";
+      color: var(--figma-blue);
+    }
+
+    body[data-state="hold"] .phase-label::before {
+      content: "屏息";
+      color: var(--figma-primary);
+    }
+
+    body[data-state="exhale"] .phase-label::before {
+      content: "呼气";
+      color: var(--figma-green);
+    }
+
+    .status {
+      width: min(100%, 330px);
+      margin: 0 auto clamp(8px, 1.4svh, 14px);
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      color: rgba(232, 227, 245, 0.38);
+      background: transparent;
+      box-shadow: none;
+      font-family: "PingFang SC", ui-sans-serif, system-ui, sans-serif;
+      font-size: 12px;
+      font-weight: 400;
+      line-height: 1.35;
+      letter-spacing: 0.04em;
+    }
+
+    .ocean {
+      min-height: 0;
+      height: 100%;
+      max-height: clamp(132px, 30svh, 220px);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+
+    .jelly-wrap {
+      width: clamp(108px, 30vw, 144px);
+      min-width: 0;
+      transform-origin: center center;
+      max-height: 100%;
+      filter:
+        drop-shadow(0 0 calc(30px * var(--jelly-glow)) rgba(160, 120, 255, 0.38))
+        drop-shadow(0 18px 28px rgba(0, 0, 0, 0.16));
+      transition: filter 1.2s ease;
+    }
+
+    body[data-running="true"][data-state="inhale"] .jelly-wrap {
+      animation: none;
+    }
+
+    body[data-running="true"][data-state="hold"] .jelly-wrap {
+      animation: none;
+    }
+
+    body[data-running="true"][data-state="exhale"] .jelly-wrap {
+      animation: none;
+    }
+
+    body[data-running="false"] .jelly-wrap {
+      animation: none;
+    }
+
+    .bell-glow {
+      fill: #efe8ff;
+      opacity: 0.28;
+    }
+
+    .bell {
+      fill: #e9dfff;
+    }
+
+    .bell-shade {
+      fill: #c7afff;
+      opacity: 0.42;
+    }
+
+    .frill,
+    .foot-dot,
+    .tentacle {
+      stroke: #e1d0ff;
+      fill: none;
+      opacity: 0.82;
+    }
+
+    .foot-dot,
+    .frill {
+      fill: #e6dbff;
+      stroke: none;
+    }
+
+    .rim {
+      stroke: #e6dbff;
+      opacity: 0.72;
+    }
+
+    .star {
+      fill: #f6f2ff;
+      opacity: 0.86;
+    }
+
+    .eye,
+    .mouth {
+      stroke: rgba(54, 37, 88, 0.72);
+    }
+
+    .panel {
+      width: 100%;
+      max-width: 330px;
+      display: grid;
+      justify-items: center;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      box-shadow: none;
+      color: var(--figma-text);
+      backdrop-filter: none;
+    }
+
+    .count {
+      --ring-size: clamp(104px, 17svh, 128px);
+      width: var(--ring-size);
+      height: var(--ring-size);
+      margin: 0 0 12px;
+      color: var(--figma-text);
+      background:
+        radial-gradient(circle at center, rgba(8, 12, 34, 0.96) 0 58%, transparent 59%),
+        conic-gradient(var(--phase) calc(var(--progress, 0) * 1turn), rgba(255, 255, 255, 0.07) 0);
+      box-shadow: none;
+      font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: clamp(42px, 12vw, 56px);
+      font-weight: 300;
+    }
+
+    .count::after {
+      inset: 8px;
+      border: 5px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .count span {
+      display: none;
+    }
+
+    .cycle {
+      gap: 10px;
+      margin: 0 0 14px;
+      color: rgba(232, 227, 245, 0.32);
+      font-family: "PingFang SC", ui-sans-serif, system-ui, sans-serif;
+      font-size: 12px;
+      font-weight: 400;
+      letter-spacing: 0.02em;
+    }
+
+    .progress {
+      height: 4px;
+    }
+
+    .progress i {
+      gap: 1px;
+    }
+
+    .progress-segment {
+      background: rgba(255, 255, 255, 0.08);
+      box-shadow: none;
+    }
+
+    .progress-segment::before {
+      background: var(--segment-color, var(--phase));
+      opacity: 0.9;
+      box-shadow: none;
+    }
+
+    .progress-segment[data-phase="inhale"] {
+      --segment-color: var(--figma-blue);
+    }
+
+    .progress-segment[data-phase="hold"] {
+      --segment-color: var(--figma-primary);
+    }
+
+    .progress-segment[data-phase="exhale"] {
+      --segment-color: var(--figma-green);
+    }
+
+    .controls {
+      width: min(100%, 280px);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin: 0 0 10px;
+    }
+
+    .primary,
+    .icon-button,
+    .secondary {
+      min-height: 52px;
+      border-radius: 18px;
+      font-family: "PingFang SC", ui-sans-serif, system-ui, sans-serif;
+      font-weight: 500;
+      transition: opacity 180ms ease, transform 180ms ease, background 180ms ease;
+    }
+
+    .primary {
+      color: #0a0820;
+      background: var(--figma-primary);
+      border: 0;
+      box-shadow: none;
+    }
+
+    .icon-button {
+      color: var(--figma-primary);
+      background: rgba(200, 176, 255, 0.1);
+      border: 1px solid rgba(200, 176, 255, 0.22);
+      box-shadow: none;
+    }
+
+    .icon-button span {
+      font-size: 14px;
+    }
+
+    .primary:hover,
+    .icon-button:hover,
+    .secondary:hover {
+      transform: none;
+      opacity: 0.9;
+      filter: none;
+    }
+
+    .primary:active,
+    .secondary:active,
+    .icon-button:active {
+      transform: scale(0.98);
+    }
+
+    .panel .note {
+      color: rgba(232, 227, 245, 0.16);
+      font-family: "PingFang SC", ui-sans-serif, system-ui, sans-serif;
+      font-size: 12px;
+      line-height: 1.45;
+      letter-spacing: 0.03em;
+      text-align: center;
+    }
+
+    .completion {
+      background: rgba(5, 8, 24, 0.72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      align-items: end;
+      padding: 16px 16px 24px;
+    }
+
+    .dialog {
+      width: min(390px, 100%);
+      padding: 28px;
+      border-radius: 28px;
+      border: 1px solid rgba(200, 176, 255, 0.14);
+      background: var(--figma-panel-solid);
+      box-shadow: var(--figma-shadow);
+      color: var(--figma-text);
+      text-align: left;
+      backdrop-filter: none;
+    }
+
+    .dialog h2 {
+      color: var(--figma-text);
+      font-family: "PingFang SC", ui-sans-serif, system-ui, sans-serif;
+      font-size: 20px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+    }
+
+    .dialog p {
+      color: rgba(232, 227, 245, 0.45);
+      font-family: "PingFang SC", ui-sans-serif, system-ui, sans-serif;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    #doneQuestion {
+      margin-bottom: 12px;
+      color: rgba(200, 176, 255, 0.5);
+      font-size: 12px;
+      letter-spacing: 0.1em;
+    }
+
+    .feelings {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .feelings button {
+      flex: 1;
+      min-height: 44px;
+      border-radius: 14px;
+      color: rgba(232, 227, 245, 0.6);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      font-family: "PingFang SC", ui-sans-serif, system-ui, sans-serif;
+      font-size: 14px;
+      font-weight: 400;
+    }
+
+    .feelings button.is-selected {
+      color: var(--figma-primary);
+      background: rgba(200, 176, 255, 0.2);
+      border-color: rgba(200, 176, 255, 0.45);
+      box-shadow: none;
+    }
+
+    .dialog-actions {
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    .dialog-actions .secondary {
+      order: 2;
+    }
+
+    .dialog-actions .primary {
+      order: 1;
+    }
+
+    .secondary {
+      color: rgba(232, 227, 245, 0.35);
+      background: transparent;
+      border: 0;
+      font-size: 12px;
+      letter-spacing: 0.04em;
+    }
+
+    body[data-state="inhale"] {
+      --phase: var(--figma-blue);
+      --jelly-glow: 0.72;
+    }
+
+    body[data-state="hold"] {
+      --phase: var(--figma-primary);
+      --jelly-glow: 0.9;
+    }
+
+    body[data-state="exhale"] {
+      --phase: var(--figma-green);
+      --jelly-glow: 0.62;
+    }
+
+    @media (max-height: 740px) {
+      .home-screen {
+        gap: 10px;
+        padding-top: 18px;
+        padding-bottom: 16px;
+      }
+
+      .home-jelly {
+        width: 74px;
+      }
+
+      .home-intro h2 {
+        font-size: 30px;
+      }
+
+      .mode.mode-card,
+      .mode-card {
+        min-height: 108px;
+        padding: 13px;
+      }
+
+      .mode-icon {
+        width: 34px;
+        height: 34px;
+        flex-basis: 34px;
+        border-radius: 12px;
+      }
+
+      .stage {
+        padding-top: 10px;
+        padding-bottom: 12px;
+      }
+
+      .practice-hero {
+        padding-top: 42px;
+        gap: 3px;
+      }
+
+      .jelly-wrap {
+        width: clamp(100px, 21svh, 124px);
+      }
+
+      .count {
+        --ring-size: 86px;
+        font-size: 38px;
+      }
+
+      .primary,
+      .icon-button,
+      .secondary {
+        min-height: 44px;
+      }
+    }
+
+    @media (max-height: 690px) {
+      .home-intro::after,
+      .mode-card small {
+        display: none;
+      }
+
+      .home-jelly {
+        width: 62px;
+      }
+
+      .mode.mode-card,
+      .mode-card {
+        min-height: 90px;
+      }
+
+      .panel .note,
+      .home-note {
+        font-size: 10px;
+        line-height: 1.3;
+      }
+
+      .phase-label {
+        font-size: 20px;
+      }
+
+      .jelly-wrap {
+        width: 88px;
+      }
+
+      .count {
+        --ring-size: 76px;
+        font-size: 34px;
+      }
+    }
+
+    @media (min-width: 700px) {
+      .app {
+        padding: 0;
+      }
+
+      .home-screen,
+      .stage {
+        min-height: 100svh;
+        border-radius: 0;
+        background: transparent;
+        border: 0;
+        box-shadow: none;
+      }
+    }
+
+    :root,
+    body,
+    button,
+    input,
+    .home-intro h2,
+    .home-intro::after,
+    .mode-card strong,
+    .mode-card small,
+    .mode-title,
+    .phase-label,
+    .status,
+    .count,
+    .cycle,
+    .panel .note,
+    .dialog,
+    .dialog h2,
+    .dialog p,
+    .feedback,
+    .recommend {
+      font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+    }
+
+    .home-jelly {
+      filter:
+        drop-shadow(0 0 24px rgba(217, 199, 255, 0.45))
+        drop-shadow(0 18px 28px rgba(0, 0, 0, 0.16));
+    }
+
+    .spot {
+      fill: #ffffff;
+      opacity: 0.34;
+    }
+
+    .cheek {
+      fill: #ff9fd6;
+      opacity: 0.54;
+    }
+
+    body[data-screen="home"] .mode.mode-card,
+    body[data-screen="home"] .mode-card {
+      border: 1px solid rgba(200, 176, 255, 0.38) !important;
+      background: var(--figma-card) !important;
+      box-shadow: inset 0 0 0 1px rgba(200, 176, 255, 0.02) !important;
+      transform: none !important;
+    }
+
+    body[data-screen="home"] .mode.mode-card:hover,
+    body[data-screen="home"] .mode.mode-card:active,
+    body[data-screen="home"] .mode[aria-pressed="true"] {
+      background: var(--figma-card-selected) !important;
+      border-color: var(--figma-border-strong) !important;
+      box-shadow:
+        inset 0 0 0 1px rgba(200, 176, 255, 0.12),
+        0 0 34px rgba(200, 176, 255, 0.08) !important;
+      transform: none !important;
+    }
+
+    body[data-screen="home"] .mode-icon {
+      color: rgba(200, 176, 255, 0.55);
+      background: rgba(200, 176, 255, 0.08);
+      border: 0;
+      box-shadow: none;
+    }
+
+    body[data-screen="home"] .mode[aria-pressed="true"] .mode-icon,
+    body[data-screen="home"] .mode.mode-card:hover .mode-icon,
+    body[data-screen="home"] .mode.mode-card:active .mode-icon {
+      color: var(--figma-primary);
+      background: rgba(200, 176, 255, 0.16);
+      border: 0;
+      box-shadow: none;
+    }
+
+    .practice-hero {
+      padding-top: clamp(72px, 11svh, 92px);
+    }
+
+    .phase-label {
+      font-weight: 600;
+    }
+
+    body[data-screen="practice"] .count {
+      background:
+        radial-gradient(circle at center, rgba(8, 12, 34, 0.96) 0 58%, transparent 59%),
+        conic-gradient(var(--phase) calc(var(--progress, 0) * 1turn), rgba(255, 255, 255, 0.07) 0) !important;
+    }
+
+    .ocean {
+      max-height: clamp(150px, 34svh, 238px);
+    }
+
+    .jelly-wrap {
+      width: clamp(118px, 32vw, 152px);
+    }
+
+    @media (max-height: 740px) {
+      .practice-hero {
+        padding-top: clamp(54px, 8svh, 66px);
+      }
+
+      .ocean {
+        max-height: clamp(126px, 29svh, 176px);
+      }
+
+      .jelly-wrap {
+        width: clamp(100px, 21svh, 124px);
+      }
+    }
+
+    @media (max-height: 690px) {
+      .practice-hero {
+        padding-top: 42px;
+      }
+
+      .ocean {
+        max-height: 118px;
+      }
+
+      .jelly-wrap {
+        width: 88px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body data-screen="home" data-state="ready" data-running="false">
+  <main class="app">
+    <header class="topbar">
+      <div class="brand">
+        <h1>478 呼吸法</h1>
+        <p>先选择今天的呼吸节奏，再跟随水母慢慢进入练习。</p>
+      </div>
+    </header>
+
+    <section class="screen home-screen" aria-label="选择呼吸模式">
+      <div class="home-intro">
+        <h2>478 呼吸法</h2>
+      </div>
+
+      <div class="home-jelly jelly-shell" role="img" aria-label="陪你呼吸的水母">
+        <svg class="jelly" data-jelly="home" viewBox="0 0 360 460" aria-hidden="true">
+          <defs>
+            <linearGradient id="homeBellLight" x1="0" x2="1" y1="0" y2="1">
+              <stop offset="0%" stop-color="white" stop-opacity=".78"></stop>
+              <stop offset="52%" stop-color="white" stop-opacity=".24"></stop>
+              <stop offset="100%" stop-color="white" stop-opacity=".08"></stop>
+            </linearGradient>
+            <radialGradient id="homeSoftBelly" cx="50%" cy="36%" r="62%">
+              <stop offset="0%" stop-color="white" stop-opacity=".62"></stop>
+              <stop offset="58%" stop-color="white" stop-opacity=".18"></stop>
+              <stop offset="100%" stop-color="white" stop-opacity="0"></stop>
+            </radialGradient>
+            <clipPath id="homeTentacleBelowBell">
+              <path clip-rule="evenodd" d="M-200 -200H560V660H-200Z M58 192C58 92 109 36 181 36c70 0 121 57 121 156 0 33-11 58-34 73-36 24-139 24-175 0-24-15-35-40-35-73Z"></path>
+            </clipPath>
+          </defs>
+          <path class="bell-glow" d="M51 196C51 92 106 29 181 29c73 0 128 64 128 167 0 37-13 65-40 82-38 24-137 24-176 0-28-17-42-45-42-82Z"></path>
+          <path class="bell" d="M58 192C58 92 109 36 181 36c70 0 121 57 121 156 0 33-11 58-34 73-36 24-139 24-175 0-24-15-35-40-35-73Z"></path>
+          <path class="bell-shade" d="M83 192c9-74 47-115 98-115 50 0 88 41 97 115-17 18-55 31-98 31-43 0-80-13-97-31Z"></path>
+          <path fill="url(#homeSoftBelly)" d="M77 174c7-76 45-122 104-122 58 0 97 47 103 122-18-25-55-41-103-41-48 0-86 16-104 41Z"></path>
+          <path fill="url(#homeBellLight)" opacity=".7" d="M104 112c19-38 47-57 84-56 23 1 45 10 64 29-62-9-112 2-148 27Z"></path>
+          <path class="spot" d="M106 162c0-10 8-18 18-18s18 8 18 18-8 18-18 18-18-8-18-18Z"></path>
+          <path class="spot" d="M231 134c0-7 6-13 13-13s13 6 13 13-6 13-13 13-13-6-13-13Z"></path>
+          <path class="spot" d="M88 204c0-6 5-11 11-11s11 5 11 11-5 11-11 11-11-5-11-11Z"></path>
+          <path class="rim" d="M78 222c17 15 38 22 61 17 15-3 27-4 41 3 16 7 29 6 44-2 21-11 42-5 59-19"></path>
+          <path class="frill" d="M82 229c14 20 36 29 58 20 15-6 27-5 41 4 14 9 28 9 43 0 22-13 42-7 56-25-8 27-23 44-47 53-30 12-75 12-105 0-24-9-39-26-46-52Z"></path>
+          <path class="star" d="M69 116l7 12 13 4-13 5-7 12-6-12-13-5 13-4 6-12Z"></path>
+          <path class="star" d="M285 76l5 9 10 3-10 4-5 9-5-9-10-4 10-3 5-9Z"></path>
+          <g class="tentacle-set" clip-path="url(#homeTentacleBelowBell)">
+            <g><path class="tentacle" data-tentacle-index="0" d="M97 250c-12 30 10 51-2 79-7 17-25 28-19 53"></path><ellipse class="foot-dot" data-foot-index="0" cx="76" cy="382" rx="10" ry="8"></ellipse></g>
+            <g><path class="tentacle" data-tentacle-index="1" d="M129 257c-5 29 13 48 6 76-5 20-21 32-15 56"></path><ellipse class="foot-dot" data-foot-index="1" cx="120" cy="389" rx="10" ry="8"></ellipse></g>
+            <g><path class="tentacle" data-tentacle-index="2" d="M160 260c9 28-8 49-1 77 5 22 22 33 14 57"></path><ellipse class="foot-dot" data-foot-index="2" cx="173" cy="394" rx="10" ry="8"></ellipse></g>
+            <g><path class="tentacle" data-tentacle-index="3" d="M197 260c-9 31 9 50 4 78-4 22-21 34-12 56"></path><ellipse class="foot-dot" data-foot-index="3" cx="189" cy="394" rx="10" ry="8"></ellipse></g>
+            <g><path class="tentacle" data-tentacle-index="4" d="M230 257c10 28-11 50-2 77 6 20 24 32 17 55"></path><ellipse class="foot-dot" data-foot-index="4" cx="245" cy="389" rx="10" ry="8"></ellipse></g>
+            <g><path class="tentacle" data-tentacle-index="5" d="M263 250c7 31-16 51-6 79 7 18 25 29 18 53"></path><ellipse class="foot-dot" data-foot-index="5" cx="275" cy="382" rx="10" ry="8"></ellipse></g>
+          </g>
+          <g class="face" transform="translate(0, 46)">
+            <path class="eye" d="M132 163c8 10 22 10 30 0"></path>
+            <path class="eye" d="M202 163c8 10 22 10 30 0"></path>
+            <ellipse class="cheek" cx="117" cy="183" rx="16" ry="10"></ellipse>
+            <ellipse class="cheek" cx="246" cy="183" rx="16" ry="10"></ellipse>
+            <path class="mouth mouth-closed" d="M166 195c8 9 22 13 34 0"></path>
+            <path class="mouth mouth-open" d="M169 193 c7 -11 21 -11 28 0 c-7 15 -21 15 -28 0 Z"></path>
+          </g>
+        </svg>
+      </div>
+
+      <div class="home-panel">
+        <div class="mode-grid" aria-label="呼吸模式">
+          <button class="mode mode-card" type="button" data-mode="standard" aria-pressed="false">
+            <div class="mode-card-top">
+              <div><strong>标准 4-7-8</strong><small>4 轮 · 日常放松</small></div>
+              <div class="mode-icon" aria-hidden="true">
+                <svg width="38" height="38" viewBox="0 0 38 38" fill="none">
+                  <path d="M3 12 q4 -7 8 0 q4 7 8 0 q4 -7 8 0 q4 7 8 0" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+                  <path d="M3 21 q4 -7 8 0 q4 7 8 0 q4 -7 8 0 q4 7 8 0" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"></path>
+                  <path d="M3 30 q4 -7 8 0 q4 7 8 0 q4 -7 8 0 q4 7 8 0" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.28"></path>
+                </svg>
+              </div>
+            </div>
+            <span>推荐</span>
+          </button>
+          <button class="mode mode-card" type="button" data-mode="beginner" aria-pressed="false">
+            <div class="mode-card-top">
+              <div><strong>新手 4-4-6</strong><small>4 轮 · 温和入门</small></div>
+              <div class="mode-icon" aria-hidden="true">
+                <svg width="38" height="38" viewBox="0 0 38 38" fill="none">
+                  <circle cx="19" cy="19" r="3.5" fill="currentColor" opacity="0.9"></circle>
+                  <circle cx="19" cy="19" r="9" stroke="currentColor" stroke-width="2" opacity="0.55"></circle>
+                  <circle cx="19" cy="19" r="15" stroke="currentColor" stroke-width="2" opacity="0.22"></circle>
+                </svg>
+              </div>
+            </div>
+            <span>温和</span>
+          </button>
+          <button class="mode mode-card" type="button" data-mode="sleep" aria-pressed="false">
+            <div class="mode-card-top">
+              <div><strong>睡前 4-7-8</strong><small>6 轮 · 夜间收束</small></div>
+              <div class="mode-icon" aria-hidden="true">
+                <svg width="38" height="38" viewBox="0 0 38 38" fill="none">
+                  <path d="M22 7C16 7 11 12 11 19C11 26 16 31 22 31C17 29 14 24 14 19C14 14 17 9 22 7Z" fill="currentColor" opacity="0.9"></path>
+                  <circle cx="30" cy="9" r="1.4" fill="currentColor" opacity="0.55"></circle>
+                  <circle cx="33" cy="17" r="1.0" fill="currentColor" opacity="0.38"></circle>
+                  <circle cx="28" cy="4" r="1.0" fill="currentColor" opacity="0.3"></circle>
+                  <path d="M4 33q7-3 14 0q7 3 14 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none" opacity="0.45"></path>
+                </svg>
+              </div>
+            </div>
+            <span>夜间</span>
+          </button>
+          <button class="mode mode-card" type="button" data-mode="quick" aria-pressed="false">
+            <div class="mode-card-top">
+              <div><strong>快速平静</strong><small>2 轮 · 短暂恢复</small></div>
+              <div class="mode-icon" aria-hidden="true">
+                <svg width="38" height="38" viewBox="0 0 38 38" fill="none">
+                  <path d="M3 22C8 22 8 10 14 10C20 10 20 22 26 22C31 22 31 17 35 17" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path>
+                  <circle cx="35" cy="17" r="2.2" fill="currentColor" opacity="0.8"></circle>
+                </svg>
+              </div>
+            </div>
+            <span>1 分钟</span>
+          </button>
+        </div>
+
+        <p class="note home-note">如出现头晕、胸闷或不适，请停止练习。若有呼吸、心血管相关疾病，请先咨询专业人士。</p>
+      </div>
+    </section>
+
+    <section class="stage" aria-label="呼吸训练">
+      <button class="back-button practice-back" id="backHome" type="button" aria-label="返回首页">← 返回</button>
+      <button class="sound-toggle practice-sound" id="soundToggle" type="button" aria-label="打开提示音" title="提示音">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+          <path d="M11 5 6 9H3v6h3l5 4V5Z"></path>
+          <path id="soundWave" d="M16 9.5c.8 1.4.8 3.6 0 5"></path>
+          <path id="soundSlash" d="M19 5 5 19"></path>
+        </svg>
+      </button>
+      <div class="practice-hero">
+        <h2 class="mode-title" id="modeTitle">标准 4-7-8</h2>
+        <p class="phase-label" id="phaseLabel" aria-hidden="true"></p>
+        <div class="status" aria-live="polite">
+          <i class="status-dot" aria-hidden="true"></i>
+          <span id="guidance">准备好后，点开始平静思绪</span>
+        </div>
+        <div class="ocean">
+          <div class="orbital" aria-hidden="true"></div>
+          <div class="jelly-wrap" id="jellyButton" role="button" tabindex="0" aria-label="开始或暂停训练">
+            <svg class="jelly" data-jelly="practice" viewBox="0 0 360 460" aria-hidden="true">
+              <defs>
+                <linearGradient id="practiceBellLight" x1="0" x2="1" y1="0" y2="1">
+                  <stop offset="0%" stop-color="white" stop-opacity=".78"></stop>
+                  <stop offset="52%" stop-color="white" stop-opacity=".24"></stop>
+                  <stop offset="100%" stop-color="white" stop-opacity=".08"></stop>
+                </linearGradient>
+                <radialGradient id="practiceSoftBelly" cx="50%" cy="36%" r="62%">
+                  <stop offset="0%" stop-color="white" stop-opacity=".62"></stop>
+                  <stop offset="58%" stop-color="white" stop-opacity=".18"></stop>
+                  <stop offset="100%" stop-color="white" stop-opacity="0"></stop>
+                </radialGradient>
+                <clipPath id="practiceTentacleBelowBell">
+                  <path clip-rule="evenodd" d="M-200 -200H560V660H-200Z M58 192C58 92 109 36 181 36c70 0 121 57 121 156 0 33-11 58-34 73-36 24-139 24-175 0-24-15-35-40-35-73Z"></path>
+                </clipPath>
+              </defs>
+              <path class="bell-glow" d="M51 196C51 92 106 29 181 29c73 0 128 64 128 167 0 37-13 65-40 82-38 24-137 24-176 0-28-17-42-45-42-82Z"></path>
+              <path class="bell" d="M58 192C58 92 109 36 181 36c70 0 121 57 121 156 0 33-11 58-34 73-36 24-139 24-175 0-24-15-35-40-35-73Z"></path>
+              <path class="bell-shade" d="M83 192c9-74 47-115 98-115 50 0 88 41 97 115-17 18-55 31-98 31-43 0-80-13-97-31Z"></path>
+              <path fill="url(#practiceSoftBelly)" d="M77 174c7-76 45-122 104-122 58 0 97 47 103 122-18-25-55-41-103-41-48 0-86 16-104 41Z"></path>
+              <path fill="url(#practiceBellLight)" opacity=".7" d="M104 112c19-38 47-57 84-56 23 1 45 10 64 29-62-9-112 2-148 27Z"></path>
+              <path class="spot" d="M106 162c0-10 8-18 18-18s18 8 18 18-8 18-18 18-18-8-18-18Z"></path>
+              <path class="spot" d="M231 134c0-7 6-13 13-13s13 6 13 13-6 13-13 13-13-6-13-13Z"></path>
+              <path class="spot" d="M88 204c0-6 5-11 11-11s11 5 11 11-5 11-11 11-11-5-11-11Z"></path>
+              <path class="rim" d="M78 222c17 15 38 22 61 17 15-3 27-4 41 3 16 7 29 6 44-2 21-11 42-5 59-19"></path>
+              <path class="frill" d="M82 229c14 20 36 29 58 20 15-6 27-5 41 4 14 9 28 9 43 0 22-13 42-7 56-25-8 27-23 44-47 53-30 12-75 12-105 0-24-9-39-26-46-52Z"></path>
+              <path class="star" d="M69 116l7 12 13 4-13 5-7 12-6-12-13-5 13-4 6-12Z"></path>
+              <path class="star" d="M285 76l5 9 10 3-10 4-5 9-5-9-10-4 10-3 5-9Z"></path>
+              <g class="tentacle-set" clip-path="url(#practiceTentacleBelowBell)">
+                <g><path class="tentacle" data-tentacle-index="0" d="M97 250c-12 30 10 51-2 79-7 17-25 28-19 53"></path><ellipse class="foot-dot" data-foot-index="0" cx="76" cy="382" rx="10" ry="8"></ellipse></g>
+                <g><path class="tentacle" data-tentacle-index="1" d="M129 257c-5 29 13 48 6 76-5 20-21 32-15 56"></path><ellipse class="foot-dot" data-foot-index="1" cx="120" cy="389" rx="10" ry="8"></ellipse></g>
+                <g><path class="tentacle" data-tentacle-index="2" d="M160 260c9 28-8 49-1 77 5 22 22 33 14 57"></path><ellipse class="foot-dot" data-foot-index="2" cx="173" cy="394" rx="10" ry="8"></ellipse></g>
+                <g><path class="tentacle" data-tentacle-index="3" d="M197 260c-9 31 9 50 4 78-4 22-21 34-12 56"></path><ellipse class="foot-dot" data-foot-index="3" cx="189" cy="394" rx="10" ry="8"></ellipse></g>
+                <g><path class="tentacle" data-tentacle-index="4" d="M230 257c10 28-11 50-2 77 6 20 24 32 17 55"></path><ellipse class="foot-dot" data-foot-index="4" cx="245" cy="389" rx="10" ry="8"></ellipse></g>
+                <g><path class="tentacle" data-tentacle-index="5" d="M263 250c7 31-16 51-6 79 7 18 25 29 18 53"></path><ellipse class="foot-dot" data-foot-index="5" cx="275" cy="382" rx="10" ry="8"></ellipse></g>
+              </g>
+              <g class="face" transform="translate(0, 46)">
+                <path class="eye" d="M132 163c8 10 22 10 30 0"></path>
+                <path class="eye" d="M202 163c8 10 22 10 30 0"></path>
+                <ellipse class="cheek" cx="117" cy="183" rx="16" ry="10"></ellipse>
+                <ellipse class="cheek" cx="246" cy="183" rx="16" ry="10"></ellipse>
+                <path class="mouth mouth-closed" d="M166 195c8 9 22 13 34 0"></path>
+                <path class="mouth mouth-open" d="M169 193 c7 -11 21 -11 28 0 c-7 15 -21 15 -28 0 Z"></path>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <aside class="panel" aria-label="控制面板">
+        <div class="count" aria-live="polite"><b id="countdown">4</b><span>秒</span></div>
+        <div class="cycle">
+          <span id="cycleText">第 1 / 4 轮</span>
+          <div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
+        </div>
+
+        <div class="controls">
+          <button class="primary" id="startPause" type="button">开始</button>
+          <button class="icon-button" id="stop" type="button" aria-label="结束训练" title="结束">
+            <span>结束训练</span>
+          </button>
+        </div>
+
+        <p class="note">如出现头晕、胸闷或不适，请停止练习。若有呼吸、心血管相关疾病，请先咨询专业人士。</p>
+      </aside>
+    </section>
+
+    <div class="sea-floor" aria-hidden="true"></div>
+  </main>
+
+  <div class="completion" id="completion" role="dialog" aria-modal="true" aria-labelledby="doneTitle">
+    <div class="dialog">
+      <h2 id="doneTitle">练习完成</h2>
+      <p id="doneCopy">你已经完成了 4 轮呼吸。现在可以保持安静，感受身体慢慢落下来。</p>
+      <p id="doneQuestion">这次练习后感觉如何？</p>
+      <div class="feelings" aria-label="感觉如何">
+        <button type="button" data-feeling="calm">更平静</button>
+        <button type="button" data-feeling="same">差不多</button>
+        <button type="button" data-feeling="uneasy">有点不适</button>
+      </div>
+      <div class="dialog-actions" id="dialogActions">
+        <button class="secondary" id="closeDone" type="button">返回首页</button>
+        <button class="primary" id="again" type="button">继续</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const MODES = {
+      standard: { name: "标准 4-7-8", inhale: 4, hold: 7, exhale: 8, cycles: 4 },
+      beginner: { name: "新手 4-4-6", inhale: 4, hold: 4, exhale: 6, cycles: 4 },
+      sleep: { name: "睡前 4-7-8", inhale: 4, hold: 7, exhale: 8, cycles: 6 },
+      quick: { name: "快速平静", inhale: 4, hold: 7, exhale: 8, cycles: 2 }
+    };
+
+    const PHASES = [
+      { key: "inhale", guidance: "慢慢吸气，感受空气充满身体" },
+      { key: "hold", guidance: "保持屏息，放松身体" },
+      { key: "exhale", guidance: "慢慢呼气，释放身体的紧张" }
+    ];
+
+    const READY_GUIDANCE = "准备好后，点开始平静思绪";
+
+    const PHASE_PROGRESS_COLORS = {
+      inhale: {
+        base: "rgba(143, 232, 255, 0.24)",
+        fill: "rgba(143, 232, 255, 0.94)"
+      },
+      hold: {
+        base: "rgba(78, 168, 255, 0.22)",
+        fill: "rgba(78, 168, 255, 0.9)"
+      },
+      exhale: {
+        base: "rgba(133, 123, 255, 0.22)",
+        fill: "rgba(133, 123, 255, 0.9)"
+      }
+    };
+
+    const els = {
+      body: document.body,
+      modeTitle: document.getElementById("modeTitle"),
+      phaseLabel: document.getElementById("phaseLabel"),
+      countdown: document.getElementById("countdown"),
+      cycleText: document.getElementById("cycleText"),
+      progressBar: document.getElementById("progressBar"),
+      startPause: document.getElementById("startPause"),
+      stop: document.getElementById("stop"),
+      backHome: document.getElementById("backHome"),
+      modes: [...document.querySelectorAll(".mode")],
+      guidance: document.getElementById("guidance"),
+      jellyButton: document.getElementById("jellyButton"),
+      completion: document.getElementById("completion"),
+      doneCopy: document.getElementById("doneCopy"),
+      dialogActions: document.getElementById("dialogActions"),
+      closeDone: document.getElementById("closeDone"),
+      again: document.getElementById("again"),
+      soundToggle: document.getElementById("soundToggle"),
+      soundWave: document.getElementById("soundWave"),
+      soundSlash: document.getElementById("soundSlash"),
+      feelings: [...document.querySelectorAll("[data-feeling]")]
+    };
+
+    let modeKey = "standard";
+    let phaseIndex = 0;
+    let cycle = 1;
+    let running = false;
+    let phaseStartedAt = 0;
+    let pausedRemaining = 0;
+    let rafId = 0;
+    let soundOn = false;
+    let audioContext = null;
+    let activeBreathSource = null;
+    let activeBreathGain = null;
+    let recommendedModeKey = null;
+    let jellyPaused = false;
+    let tentacleRafId = 0;
+
+    const TENTACLES = [
+      { d: "M97 250c-12 30 10 51-2 79-7 17-25 28-19 53", cx: 76, cy: 382 },
+      { d: "M129 257c-5 29 13 48 6 76-5 20-21 32-15 56", cx: 120, cy: 389 },
+      { d: "M160 260c9 28-8 49-1 77 5 22 22 33 14 57", cx: 173, cy: 394 },
+      { d: "M197 260c-9 31 9 50 4 78-4 22-21 34-12 56", cx: 189, cy: 394 },
+      { d: "M230 257c10 28-11 50-2 77 6 20 24 32 17 55", cx: 245, cy: 389 },
+      { d: "M263 250c7 31-16 51-6 79 7 18 25 29 18 53", cx: 275, cy: 382 }
+    ];
+
+    function evalCubic(p0, p1, p2, p3, t) {
+      const u = 1 - t;
+      return [
+        u * u * u * p0[0] + 3 * u * u * t * p1[0] + 3 * u * t * t * p2[0] + t * t * t * p3[0],
+        u * u * u * p0[1] + 3 * u * u * t * p1[1] + 3 * u * t * t * p2[1] + t * t * t * p3[1]
+      ];
+    }
+
+    function sampleTentacle(d, pointCount = 10) {
+      const match = d.match(/M(-?\d+\.?\d*)\s+(-?\d+\.?\d*)c(.+)/);
+      if (!match) return [];
+      const sx = Number.parseFloat(match[1]);
+      const sy = Number.parseFloat(match[2]);
+      const nums = (match[3].match(/-?\d+\.?\d*/g) || []).map(Number);
+      if (nums.length < 12) return [[sx, sy]];
+
+      const a = [sx, sy];
+      const b = [sx + nums[0], sy + nums[1]];
+      const c = [sx + nums[2], sy + nums[3]];
+      const d1 = [sx + nums[4], sy + nums[5]];
+      const e = [d1[0] + nums[6], d1[1] + nums[7]];
+      const f = [d1[0] + nums[8], d1[1] + nums[9]];
+      const g = [d1[0] + nums[10], d1[1] + nums[11]];
+      const points = [];
+
+      for (let index = 0; index < pointCount; index += 1) {
+        const t = index / (pointCount - 1);
+        points.push(t <= 0.5 ? evalCubic(a, b, c, d1, t * 2) : evalCubic(d1, e, f, g, (t - 0.5) * 2));
+      }
+
+      return points;
+    }
+
+    function catmullRomPath(points) {
+      if (points.length < 2) return "";
+      const format = (number) => number.toFixed(1);
+      let path = `M${format(points[0][0])} ${format(points[0][1])}`;
+
+      for (let index = 0; index < points.length - 1; index += 1) {
+        const p0 = points[Math.max(0, index - 1)];
+        const p1 = points[index];
+        const p2 = points[index + 1];
+        const p3 = points[Math.min(points.length - 1, index + 2)];
+        const c1x = p1[0] + (p2[0] - p0[0]) / 6;
+        const c1y = p1[1] + (p2[1] - p0[1]) / 6;
+        const c2x = p2[0] - (p3[0] - p1[0]) / 6;
+        const c2y = p2[1] - (p3[1] - p1[1]) / 6;
+        path += `C${format(c1x)} ${format(c1y)} ${format(c2x)} ${format(c2y)} ${format(p2[0])} ${format(p2[1])}`;
+      }
+
+      return path;
+    }
+
+    const TENTACLE_BASE_POINTS = TENTACLES.map((tentacle) => sampleTentacle(tentacle.d, 10));
+
+    function setJellyPaused(paused) {
+      jellyPaused = paused;
+      els.jellyButton.classList.toggle("is-paused", paused);
+    }
+
+    function startTentacleWave() {
+      const amplitude = 7;
+      const omega = 2 * Math.PI * 0.18;
+      const waveNumber = 2 * Math.PI / 210;
+      const phaseStep = 2 * Math.PI / 6;
+      let elapsedSeconds = 0;
+      let lastTime = null;
+
+      const tick = (now) => {
+        if (lastTime !== null && !jellyPaused) {
+          elapsedSeconds += (now - lastTime) / 1000;
+        }
+        lastTime = now;
+
+        document.querySelectorAll(".jelly").forEach((jelly) => {
+          TENTACLE_BASE_POINTS.forEach((basePoints, index) => {
+            const phase = index * phaseStep;
+            const waved = basePoints.map(([x, y], pointIndex) => [
+              pointIndex === 0 ? x : x + amplitude * Math.sin(omega * elapsedSeconds - waveNumber * y + phase),
+              y
+            ]);
+            const path = jelly.querySelector(`[data-tentacle-index="${index}"]`);
+            const foot = jelly.querySelector(`[data-foot-index="${index}"]`);
+            const tip = waved[waved.length - 1];
+
+            path?.setAttribute("d", catmullRomPath(waved));
+            foot?.setAttribute("cx", tip[0].toFixed(1));
+            foot?.setAttribute("cy", tip[1].toFixed(1));
+          });
+        });
+
+        tentacleRafId = requestAnimationFrame(tick);
+      };
+
+      cancelAnimationFrame(tentacleRafId);
+      tentacleRafId = requestAnimationFrame(tick);
+    }
+
+    function getMode() {
+      return MODES[modeKey];
+    }
+
+    function phaseDuration() {
+      const mode = getMode();
+      return mode[PHASES[phaseIndex].key] * 1000;
+    }
+
+    function clampProgress(value) {
+      return Math.min(1, Math.max(0, value));
+    }
+
+    function getSegmentFill(segmentCycle, segmentPhaseIndex, progressInPhase) {
+      if (segmentCycle < cycle) return 1;
+      if (segmentCycle > cycle) return 0;
+      if (segmentPhaseIndex < phaseIndex) return 1;
+      if (segmentPhaseIndex > phaseIndex) return 0;
+      return clampProgress(progressInPhase);
+    }
+
+    function renderStageSegments(progressInPhase = 0) {
+      const phaseProgress = clampProgress(progressInPhase);
+      els.body.style.setProperty("--progress", phaseProgress.toFixed(3));
+
+      const mode = getMode();
+      const expectedSegments = mode.cycles * PHASES.length;
+      if (els.progressBar.children.length !== expectedSegments) {
+        els.progressBar.replaceChildren();
+        for (let segmentCycle = 1; segmentCycle <= mode.cycles; segmentCycle += 1) {
+          PHASES.forEach((phase) => {
+            const segment = document.createElement("span");
+
+            segment.className = "progress-segment";
+            segment.dataset.phase = phase.key;
+            segment.style.setProperty("--segment-grow", String(mode[phase.key]));
+            segment.setAttribute("aria-hidden", "true");
+            els.progressBar.append(segment);
+          });
+        }
+      }
+
+      let segmentIndex = 0;
+      for (let segmentCycle = 1; segmentCycle <= mode.cycles; segmentCycle += 1) {
+        PHASES.forEach((phase, segmentPhaseIndex) => {
+          const segment = els.progressBar.children[segmentIndex];
+          const fill = getSegmentFill(segmentCycle, segmentPhaseIndex, phaseProgress);
+
+          segment.style.setProperty("--segment-grow", String(mode[phase.key]));
+          segment.style.setProperty("--segment-fill", fill.toFixed(3));
+          segmentIndex += 1;
+        });
+      }
+    }
+
+    function resetSession() {
+      cancelAnimationFrame(rafId);
+      stopBreathCue();
+      phaseIndex = 0;
+      cycle = 1;
+      running = false;
+      setJellyPaused(false);
+      pausedRemaining = phaseDuration();
+      els.body.dataset.state = "ready";
+      els.body.dataset.running = "false";
+      els.startPause.textContent = "开始";
+      renderStatic();
+    }
+
+    function setSelectedMode(mode) {
+      modeKey = mode;
+      els.modes.forEach((item) => {
+        item.setAttribute("aria-pressed", String(item.dataset.mode === mode));
+      });
+    }
+
+    function clearHomeSelection() {
+      els.modes.forEach((item) => {
+        item.setAttribute("aria-pressed", "false");
+      });
+    }
+
+    function selectMode(mode) {
+      setSelectedMode(mode);
+      els.body.dataset.screen = "practice";
+      els.completion.classList.remove("is-open");
+      resetSession();
+    }
+
+    function backToHome() {
+      els.completion.classList.remove("is-open");
+      resetSession();
+      els.body.dataset.screen = "home";
+      clearHomeSelection();
+    }
+
+    function renderCycleText() {
+      const mode = getMode();
+      els.cycleText.textContent = `第 ${cycle} / ${mode.cycles} 轮`;
+    }
+
+    function easeInOut(progress) {
+      return 0.5 - Math.cos(progress * Math.PI) / 2;
+    }
+
+    function setJellyMotion(scale, glow) {
+      els.body.style.setProperty("--jelly-scale", scale.toFixed(3));
+      els.body.style.setProperty("--jelly-glow", glow.toFixed(3));
+    }
+
+    function renderJellyMotion(progress = 0) {
+      const phase = PHASES[phaseIndex].key;
+      const eased = easeInOut(progress);
+
+      if (phase === "inhale") {
+        setJellyMotion(1 + (1.28 - 1) * eased, 0.44 + (0.82 - 0.44) * eased);
+        return;
+      }
+
+      if (phase === "hold") {
+        setJellyMotion(1.28, 0.82);
+        return;
+      }
+
+      setJellyMotion(1.28 + (1 - 1.28) * eased, 0.82 + (0.44 - 0.82) * eased);
+    }
+
+    function renderStatic() {
+      const mode = getMode();
+      const phase = PHASES[phaseIndex];
+      const seconds = Math.ceil((pausedRemaining || phaseDuration()) / 1000);
+      els.modeTitle.textContent = mode.name;
+      els.countdown.textContent = seconds;
+      renderCycleText();
+      els.guidance.textContent = running ? phase.guidance : READY_GUIDANCE;
+      if (phaseIndex === 0 && !running) {
+        renderStageSegments(0);
+        setJellyMotion(1, 0.44);
+      } else {
+        const staticProgress = pausedRemaining
+          ? 1 - pausedRemaining / phaseDuration()
+          : 0;
+        renderStageSegments(staticProgress);
+        renderJellyMotion(clampProgress(staticProgress));
+      }
+    }
+
+    function renderFrame(now) {
+      if (!running) return;
+      const duration = phaseDuration();
+      const elapsed = now - phaseStartedAt;
+      const remaining = Math.max(0, duration - elapsed);
+      const progress = Math.min(1, elapsed / duration);
+      const phase = PHASES[phaseIndex];
+
+      els.countdown.textContent = Math.max(1, Math.ceil(remaining / 1000));
+      renderCycleText();
+      els.guidance.textContent = phase.guidance;
+      renderStageSegments(progress);
+      renderJellyMotion(progress);
+
+      if (remaining <= 0) {
+        nextPhase();
+        return;
+      }
+
+      rafId = requestAnimationFrame(renderFrame);
+    }
+
+    function startPhase(remaining) {
+      const phase = PHASES[phaseIndex];
+      els.body.dataset.state = phase.key;
+      els.body.dataset.running = "true";
+      renderCycleText();
+      phaseStartedAt = performance.now() - (phaseDuration() - remaining);
+      renderStageSegments(1 - remaining / phaseDuration());
+      renderJellyMotion(clampProgress(1 - remaining / phaseDuration()));
+      playBreathCue(phase.key);
+      rafId = requestAnimationFrame(renderFrame);
+    }
+
+    function nextPhase() {
+      if (phaseIndex < PHASES.length - 1) {
+        phaseIndex += 1;
+        pausedRemaining = phaseDuration();
+        startPhase(pausedRemaining);
+        return;
+      }
+
+      if (cycle < getMode().cycles) {
+        cycle += 1;
+        phaseIndex = 0;
+        pausedRemaining = phaseDuration();
+        startPhase(pausedRemaining);
+        return;
+      }
+
+      completeSession();
+    }
+
+    function play() {
+      if (running) return;
+      running = true;
+      setJellyPaused(false);
+      els.startPause.textContent = "暂停";
+      startPhase(pausedRemaining || phaseDuration());
+    }
+
+    function pause() {
+      if (!running) return;
+      running = false;
+      cancelAnimationFrame(rafId);
+      stopBreathCue();
+      pausedRemaining = Math.max(400, phaseDuration() - (performance.now() - phaseStartedAt));
+      els.body.dataset.running = "false";
+      setJellyPaused(true);
+      els.startPause.textContent = "继续";
+      els.guidance.textContent = "已暂停，准备好后继续";
+      renderStageSegments(1 - pausedRemaining / phaseDuration());
+    }
+
+    function completionCopy() {
+      return `你完成了 ${getMode().cycles} 轮呼吸。现在感受一下身体的变化。`;
+    }
+
+    function resetCompletionDialog() {
+      recommendedModeKey = null;
+      els.doneCopy.textContent = completionCopy();
+      els.dialogActions.classList.remove("is-visible");
+      els.again.textContent = "继续";
+      els.closeDone.textContent = "返回首页";
+      els.feelings.forEach((button) => {
+        button.classList.remove("is-selected");
+      });
+    }
+
+    function getRecommendation(feeling) {
+      if (feeling === "uneasy") {
+        return {
+          modeKey: "beginner",
+          copy: "先停下来休息一下。下次建议使用更温和的节奏；如持续不适，请停止练习。",
+          action: `使用 ${MODES.beginner.name}`
+        };
+      }
+
+      if (feeling === "same") {
+        const nextModeKey = modeKey === "standard" ? "sleep" : "standard";
+        return {
+          modeKey: nextModeKey,
+          copy: "可以换一个更适合当前状态的节奏试试。",
+          action: `练习 ${MODES[nextModeKey].name}`
+        };
+      }
+
+      if (modeKey === "sleep") {
+        return {
+          modeKey: null,
+          copy: "很好，可以把这份安静留给接下来的休息。",
+          action: "完成休息"
+        };
+      }
+
+      const nextModeKey = modeKey === "quick" ? "standard" : modeKey;
+      return {
+        modeKey: nextModeKey,
+        copy: "很好，可以保持这个节奏。",
+        action: nextModeKey === modeKey ? `再练一次 ${MODES[nextModeKey].name}` : `练习 ${MODES[nextModeKey].name}`
+      };
+    }
+
+    function renderRecommendation(feeling, selectedButton) {
+      const recommendation = getRecommendation(feeling);
+      recommendedModeKey = recommendation.modeKey;
+
+      els.feelings.forEach((button) => {
+        button.classList.toggle("is-selected", button === selectedButton);
+      });
+
+      els.doneCopy.textContent = recommendation.copy;
+      els.again.textContent = recommendation.action;
+      els.dialogActions.classList.add("is-visible");
+    }
+
+    function startRecommendedMode() {
+      els.completion.classList.remove("is-open");
+      if (!recommendedModeKey) {
+        backToHome();
+        return;
+      }
+      setSelectedMode(recommendedModeKey);
+      els.body.dataset.screen = "practice";
+      resetSession();
+    }
+
+    function completeSession() {
+      running = false;
+      cancelAnimationFrame(rafId);
+      stopBreathCue();
+      setJellyPaused(false);
+      els.body.dataset.running = "false";
+      els.body.dataset.state = "ready";
+      els.startPause.textContent = "开始";
+      resetCompletionDialog();
+      els.completion.classList.add("is-open");
+      resetSession();
+    }
+
+    function stopBreathCue() {
+      if (window.speechSynthesis) {
+        window.speechSynthesis.cancel();
+      }
+
+      if (activeBreathGain && audioContext) {
+        try {
+          activeBreathGain.gain.cancelScheduledValues(audioContext.currentTime);
+          activeBreathGain.gain.setTargetAtTime(0.0001, audioContext.currentTime, 0.035);
+        } catch (error) {
+          // Ignore cleanup errors from already-stopped browser audio nodes.
+        }
+      }
+
+      if (activeBreathSource) {
+        try {
+          activeBreathSource.stop();
+        } catch (error) {
+          // Ignore if the source has already ended naturally.
+        }
+      }
+
+      activeBreathSource = null;
+      activeBreathGain = null;
+    }
+
+    function chooseChineseVoice() {
+      if (!window.speechSynthesis) return null;
+      const voices = window.speechSynthesis.getVoices();
+      return voices.find((voice) => /^zh/i.test(voice.lang)) || voices.find((voice) => /Chinese|Mandarin|中文|普通话/i.test(voice.name)) || null;
+    }
+
+    function speakBreathCue(type) {
+      if (!window.speechSynthesis || !["inhale", "hold", "exhale"].includes(type)) return;
+
+      const cueText = type === "inhale" ? "吸气" : type === "hold" ? "屏息" : "呼气";
+      const utterance = new SpeechSynthesisUtterance(cueText);
+      const voice = chooseChineseVoice();
+      utterance.lang = voice?.lang || "zh-CN";
+      utterance.voice = voice;
+      utterance.rate = type === "inhale" ? 0.82 : type === "hold" ? 0.72 : 0.74;
+      utterance.pitch = type === "inhale" ? 1.04 : type === "hold" ? 0.96 : 0.92;
+      utterance.volume = type === "hold" ? 0.58 : 0.72;
+      window.speechSynthesis.cancel();
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function playAirFlow(type) {
+      audioContext = audioContext || new (window.AudioContext || window.webkitAudioContext)();
+      const now = audioContext.currentTime;
+
+      if (type === "hold") {
+        const oscillator = audioContext.createOscillator();
+        const filter = audioContext.createBiquadFilter();
+        const gain = audioContext.createGain();
+        const duration = 0.56;
+
+        oscillator.type = "sine";
+        oscillator.frequency.setValueAtTime(620, now);
+        oscillator.frequency.exponentialRampToValueAtTime(380, now + duration);
+        filter.type = "lowpass";
+        filter.frequency.setValueAtTime(1400, now);
+        filter.Q.setValueAtTime(0.7, now);
+
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(0.026, now + 0.055);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+        oscillator.connect(filter).connect(gain).connect(audioContext.destination);
+        activeBreathSource = oscillator;
+        activeBreathGain = gain;
+        oscillator.start(now);
+        oscillator.stop(now + duration + 0.02);
+        return;
+      }
+
+      const phaseSeconds = Math.max(0.35, phaseDuration() / 1000);
+      const duration = Math.min(type === "exhale" ? 2.8 : 2.0, phaseSeconds * 0.48);
+      const sampleRate = audioContext.sampleRate;
+      const frameCount = Math.max(1, Math.floor(sampleRate * duration));
+      const buffer = audioContext.createBuffer(1, frameCount, sampleRate);
+      const data = buffer.getChannelData(0);
+
+      for (let index = 0; index < frameCount; index += 1) {
+        data[index] = Math.random() * 2 - 1;
+      }
+
+      const source = audioContext.createBufferSource();
+      const filter = audioContext.createBiquadFilter();
+      const gain = audioContext.createGain();
+
+      source.buffer = buffer;
+      filter.type = "bandpass";
+      filter.frequency.setValueAtTime(type === "inhale" ? 960 : 520, now);
+      filter.Q.setValueAtTime(0.85, now);
+
+      gain.gain.setValueAtTime(0.0001, now);
+      if (type === "inhale") {
+        gain.gain.linearRampToValueAtTime(0.036, now + Math.min(0.55, duration * 0.45));
+      } else if (type === "exhale") {
+        gain.gain.linearRampToValueAtTime(0.044, now + Math.min(0.35, duration * 0.3));
+      }
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+      source.connect(filter).connect(gain).connect(audioContext.destination);
+      activeBreathSource = source;
+      activeBreathGain = gain;
+      source.start(now);
+      source.stop(now + duration + 0.02);
+    }
+
+    function playBreathCue(type) {
+      if (!soundOn) return;
+      stopBreathCue();
+      try {
+        playAirFlow(type);
+        speakBreathCue(type);
+      } catch (error) {
+        soundOn = false;
+        updateSoundIcon();
+      }
+    }
+
+    function updateSoundIcon() {
+      els.soundToggle.setAttribute("aria-label", soundOn ? "关闭提示音" : "打开提示音");
+      els.soundWave.style.display = soundOn ? "" : "none";
+      els.soundSlash.style.display = soundOn ? "none" : "";
+    }
+
+    if (window.speechSynthesis) {
+      window.speechSynthesis.onvoiceschanged = () => {
+        window.speechSynthesis.getVoices();
+      };
+    }
+
+    els.startPause.addEventListener("click", () => running ? pause() : play());
+    els.stop.addEventListener("click", resetSession);
+    els.backHome.addEventListener("click", backToHome);
+
+    els.jellyButton.addEventListener("click", () => running ? pause() : play());
+    els.jellyButton.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        running ? pause() : play();
+      }
+    });
+
+    els.soundToggle.addEventListener("click", async () => {
+      soundOn = !soundOn;
+      updateSoundIcon();
+      if (soundOn) {
+        window.speechSynthesis?.getVoices();
+        playBreathCue("inhale");
+      } else {
+        stopBreathCue();
+      }
+    });
+
+    els.modes.forEach((button) => {
+      button.addEventListener("click", () => {
+        selectMode(button.dataset.mode);
+      });
+    });
+
+    els.closeDone.addEventListener("click", () => {
+      backToHome();
+    });
+
+    els.again.addEventListener("click", () => {
+      startRecommendedMode();
+    });
+
+    els.feelings.forEach((button) => {
+      button.addEventListener("click", () => {
+        renderRecommendation(button.dataset.feeling, button);
+      });
+    });
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden && running) pause();
+    });
+
+    startTentacleWave();
+    updateSoundIcon();
+    clearHomeSelection();
+    resetSession();
+  </script>
+</body>
+</html>
