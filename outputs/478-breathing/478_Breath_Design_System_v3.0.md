@@ -206,6 +206,7 @@ Target viewport matrix:
 Compact:  360x740, 375x667
 Standard: 375x812, 390x844, 393x852
 Large:    414x896, 430x932, 412x915
+iPhone 17 Pro baseline: about 402x874 CSS px
 ```
 
 Rules:
@@ -214,6 +215,12 @@ Rules:
 - Compress decoration before hiding functional content.
 - Keep home title, mode cards, and safety note visible together.
 - Keep practice navigation, phase cue, jellyfish, countdown, progress, actions, and safety note visible together.
+- Body and helper copy should target at least `13px` on the iPhone 17 Pro baseline; compact-height fallbacks may go down to `11.5px` only for safety notes.
+- Important practice states should stay at `20px-22px`; mode titles should stay around `20px-24px`.
+- The segmented progress bar is `6px` high by default and keeps phase-specific colors.
+- The practice jellyfish preview size is `1.25x` the prior base size: default `clamp(148px, 40vw, 190px)`, with smaller compact-height fallbacks.
+- The practice jellyfish may shift down by about half its base height, but the shift must reduce on compact-height devices so it never covers text.
+- The practice jellyfish container should not clip tentacle ends; outer layout can use `overflow: visible`, while the SVG bell/tentacle `clipPath` remains intact for the Figma mask.
 - On heights below `740px`, reduce mascot, cards, countdown, padding, and button height.
 - On heights below `690px`, hide secondary decorative text if needed, but do not hide mode names or primary actions.
 - Horizontal overflow is never acceptable.

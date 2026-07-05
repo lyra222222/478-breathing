@@ -2000,8 +2000,41 @@
       padding-top: clamp(72px, 11svh, 92px);
     }
 
+    .mode-card strong,
+    .mode.mode-card strong {
+      font-size: clamp(15px, 3.9vw, 16px);
+      line-height: 1.18;
+    }
+
+    .mode-card small,
+    .mode.mode-card small {
+      font-size: 13px;
+      line-height: 1.32;
+    }
+
+    .mode-card span,
+    .mode.mode-card span {
+      font-size: 13px;
+    }
+
+    .home-note {
+      font-size: 13px;
+      line-height: 1.48;
+    }
+
+    .mode-title {
+      font-size: clamp(20px, 5.2vw, 24px);
+      line-height: 1.16;
+    }
+
     .phase-label {
+      font-size: clamp(20px, 5.1vw, 22px);
       font-weight: 600;
+    }
+
+    .status {
+      font-size: clamp(13px, 3.35vw, 14px);
+      line-height: 1.34;
     }
 
     body[data-screen="practice"] .count {
@@ -2011,11 +2044,31 @@
     }
 
     .ocean {
-      max-height: clamp(150px, 34svh, 238px);
+      max-height: clamp(210px, 42svh, 300px);
+      overflow: visible;
     }
 
     .jelly-wrap {
-      width: clamp(118px, 32vw, 152px);
+      width: clamp(148px, 40vw, 190px);
+      translate: 0 clamp(18px, 5vw, 32px);
+    }
+
+    .cycle {
+      font-size: 13px;
+      gap: 11px;
+    }
+
+    .progress {
+      height: 6px;
+    }
+
+    .progress i {
+      gap: 2px;
+    }
+
+    .panel .note {
+      font-size: 13px;
+      line-height: 1.42;
     }
 
     @media (max-height: 740px) {
@@ -2024,11 +2077,19 @@
       }
 
       .ocean {
-        max-height: clamp(126px, 29svh, 176px);
+        max-height: clamp(170px, 34svh, 230px);
+        overflow: visible;
       }
 
       .jelly-wrap {
-        width: clamp(100px, 21svh, 124px);
+        width: clamp(125px, 26svh, 155px);
+        translate: 0 clamp(12px, 3.8svh, 22px);
+      }
+
+      .home-note,
+      .panel .note {
+        font-size: 12px;
+        line-height: 1.34;
       }
     }
 
@@ -2038,11 +2099,29 @@
       }
 
       .ocean {
-        max-height: 118px;
+        max-height: 158px;
+        overflow: visible;
       }
 
       .jelly-wrap {
-        width: 88px;
+        width: 110px;
+        translate: 0 10px;
+      }
+
+      .mode-card small,
+      .mode.mode-card small {
+        font-size: 12px;
+      }
+
+      .home-note,
+      .panel .note {
+        font-size: 11.5px;
+        line-height: 1.28;
+      }
+
+      .status,
+      .cycle {
+        font-size: 12px;
       }
     }
 
