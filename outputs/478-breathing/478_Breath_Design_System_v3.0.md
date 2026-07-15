@@ -244,7 +244,7 @@ The UI may change, but these behaviors must not change:
 - Completion feedback and recommendation rules
 - Existing safety copy unless requested
 
-Do not add:
+Web prototype boundary:
 
 - Login
 - Payment
@@ -252,3 +252,11 @@ Do not add:
 - Account system
 - Long-term history
 - Medical diagnosis
+
+Native App commerce is tracked separately in:
+
+```text
+478_Native_App_Backend_Commercialization_Plan.md
+```
+
+The native App Store product may add StoreKit 2 purchases and remote character assets. The recommended v1 commercial path is no custom login: StoreKit restores purchases through the user's Apple ID, while Supabase only hosts the remote character catalog and asset manifests so new characters can be added without an app binary release. Supabase-backed entitlements, transaction verification, account flows, and synced history are later layers. Those commercial patterns should not be added to the current single-file Web prototype unless explicitly requested.

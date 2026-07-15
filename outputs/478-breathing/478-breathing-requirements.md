@@ -417,7 +417,7 @@
 
 ## 13. 后续优化方向
 
-当前版本暂不包含以下能力：
+当前 Web 原型版本暂不包含以下能力：
 
 - 账号体系。
 - 练习历史记录。
@@ -426,6 +426,14 @@
 - 多语言。
 - 医疗级评估或诊断。
 - 自定义呼吸节奏。
+
+App Store 原生商业化方向已单独规划，见：
+
+```text
+478_Native_App_Backend_Commercialization_Plan.md
+```
+
+该方向会引入 SwiftUI 原生 App、StoreKit 2 内购、Supabase 轻后端和付费呼吸形象。第一版可不做自有登录：购买权益先由 Apple ID / StoreKit 本地恢复，Supabase 只承载远程形象目录和资源，从而支持不发版新增形象。用户权益同步、Apple 交易验证和登录体系可作为后续增强。Web 版本继续作为设计原型和 Vercel 展示链接。
 
 后续可以继续优化：
 
